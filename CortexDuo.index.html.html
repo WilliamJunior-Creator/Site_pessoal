@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CortexDuo | Sites Profissionais para Negócios Locais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,500&family=Outfit:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:#090909;color:#f0ede8;font-family:'Outfit',sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+/* ── TRANSITIONS ── */
+#app{transition:opacity .25s ease}
+#app.fade{opacity:0}
+
+/* ── MAIN SITE ── */
+.ms{--bg:#090909;--bg2:#111;--bg3:#181818;--text:#f0ede8;--text2:#9a9488;--gold:#c9a84c;--gold2:#f0d47a;--blue:#4e8fd4;--border:rgba(255,255,255,.07);--r:10px;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+
+/* NAV */
+.ms-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;background:rgba(9,9,9,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.ms-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;letter-spacing:.02em;color:var(--text)}
+.ms-logo span{color:var(--gold)}
+.ms-navlinks{display:flex;gap:2rem;list-style:none}
+.ms-navlinks a{font-size:.875rem;font-weight:500;color:var(--text2);transition:color .2s}
+.ms-navlinks a:hover{color:var(--text)}
+.ms-nav-cta{background:var(--gold);color:#080808;padding:.5rem 1.25rem;border-radius:5px;font-size:.875rem;font-weight:600;transition:background .2s,transform .15s}
+.ms-nav-cta:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* HERO */
+.ms-hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 5%}
+.ms-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 50%,rgba(201,168,76,.07) 0%,transparent 60%),radial-gradient(ellipse 50% 80% at 20% 80%,rgba(78,143,212,.05) 0%,transparent 50%);pointer-events:none}
+.ms-hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.4;pointer-events:none}
+.ms-hero-content{position:relative;max-width:700px;z-index:2}
+.ms-hero-tag{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(201,168,76,.3);padding:.35rem .9rem;border-radius:20px;font-size:.8rem;font-weight:500;color:var(--gold);margin-bottom:2rem;letter-spacing:.06em;text-transform:uppercase}
+.ms-hero-tag::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.ms-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5.2rem);font-weight:600;line-height:1.1;margin-bottom:1rem}
+.ms-hero h1 em{font-style:italic;color:var(--gold)}
+.ms-hero-sub{font-size:1.1rem;line-height:1.7;color:var(--text2);max-width:560px;margin-bottom:2.5rem}
+.ms-hero-sub strong{color:var(--text);font-weight:500}
+.ms-hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.ms-btn-primary{background:var(--gold);color:#080808;padding:.85rem 2rem;border-radius:6px;font-size:1rem;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+.ms-btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,168,76,.3)}
+.ms-btn-secondary{border:1px solid var(--border);color:var(--text);padding:.85rem 2rem;border-radius:6px;font-size:1rem;font-weight:500;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+.ms-btn-secondary:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.ms-hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--text2);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.ms-hero-scroll::after{content:'';width:1px;height:40px;background:linear-gradient(transparent,var(--gold));animation:scroll-line 1.5s infinite}
+@keyframes scroll-line{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+/* SECTIONS */
+.ms-section{padding:6rem 5%}
+.ms-section-inner{max-width:1100px;margin:0 auto}
+.ms-section-tag{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.ms-section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:600;line-height:1.15;margin-bottom:1.2rem}
+.ms-section-title em{font-style:italic;color:var(--gold)}
+.ms-section-sub{font-size:1.05rem;color:var(--text2);line-height:1.7;max-width:580px;margin-bottom:3.5rem}
+.ms-divider{width:50px;height:2px;background:var(--gold);margin-bottom:3rem}
+
+/* PROOF CARDS */
+.ms-proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
+.ms-proof-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:2rem 1.75rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.ms-proof-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.ms-proof-card:hover{border-color:rgba(201,168,76,.25);transform:translateY(-3px)}
+.ms-proof-stat{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:.75rem}
+.ms-proof-text{font-size:.925rem;line-height:1.6;color:var(--text2);margin-bottom:1.25rem}
+.ms-proof-link{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;color:var(--blue);letter-spacing:.02em;transition:color .2s}
+.ms-proof-link:hover{color:#7ab4ec}
+
+/* NICHO GRID */
+.ms-nicho-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+.ms-nicho-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.75rem;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.ms-nicho-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.07),transparent);opacity:0;transition:opacity .3s}
+.ms-nicho-card:hover{border-color:rgba(201,168,76,.3);transform:translateY(-4px);box-shadow:0 15px 40px rgba(0,0,0,.4)}
+.ms-nicho-card:hover::after{opacity:1}
+.ms-nicho-icon{font-size:2.2rem;margin-bottom:1rem}
+.ms-nicho-name{font-size:1.05rem;font-weight:600;margin-bottom:.5rem;color:var(--text)}
+.ms-nicho-desc{font-size:.875rem;color:var(--text2);line-height:1.5;margin-bottom:1.25rem}
+.ms-nicho-btn{font-size:.825rem;font-weight:600;color:var(--gold);display:inline-flex;align-items:center;gap:.35rem;transition:gap .2s}
+.ms-nicho-card:hover .ms-nicho-btn{gap:.6rem}
+
+/* FEATURES */
+.ms-feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.ms-feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:2rem}
+.ms-feat-icon{width:48px;height:48px;background:rgba(201,168,76,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem}
+.ms-feat-title{font-size:1.05rem;font-weight:600;margin-bottom:.6rem}
+.ms-feat-text{font-size:.9rem;color:var(--text2);line-height:1.6}
+
+/* BEFORE AFTER */
+.ms-ba{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:640px){.ms-ba{grid-template-columns:1fr}}
+.ms-ba-col{border-radius:var(--r);padding:2.5rem 2rem}
+.ms-ba-before{background:rgba(255,255,255,.03);border:1px dashed rgba(255,255,255,.12)}
+.ms-ba-after{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.25)}
+.ms-ba-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.5rem;padding:.35rem .8rem;border-radius:20px;display:inline-block}
+.ms-ba-before .ms-ba-label{background:rgba(255,255,255,.07);color:var(--text2)}
+.ms-ba-after .ms-ba-label{background:rgba(201,168,76,.15);color:var(--gold)}
+.ms-ba-list{list-style:none;display:flex;flex-direction:column;gap:.85rem}
+.ms-ba-list li{display:flex;align-items:flex-start;gap:.75rem;font-size:.95rem;line-height:1.5}
+.ms-ba-before .ms-ba-list li::before{content:'✕';color:#e05555;font-size:.8rem;margin-top:.15rem;flex-shrink:0}
+.ms-ba-after .ms-ba-list li::before{content:'✓';color:#5cb85c;font-size:.8rem;margin-top:.15rem;flex-shrink:0}
+
+/* PROCESS */
+.ms-steps{display:flex;flex-direction:column;gap:0}
+.ms-step{display:grid;grid-template-columns:80px 1fr;gap:1.5rem;position:relative;padding-bottom:2.5rem}
+.ms-step:last-child{padding-bottom:0}
+.ms-step:not(:last-child) .ms-step-num::after{content:'';position:absolute;left:39px;top:60px;bottom:0;width:1px;background:linear-gradient(var(--gold),var(--border));height:calc(100% - 60px)}
+.ms-step-num{position:relative;width:60px;height:60px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--gold);flex-shrink:0}
+.ms-step-body{padding-top:.8rem}
+.ms-step-title{font-size:1.1rem;font-weight:600;margin-bottom:.5rem}
+.ms-step-text{font-size:.9rem;color:var(--text2);line-height:1.6}
+
+/* PLANS */
+.ms-plans-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.ms-plan{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:2rem 1.75rem;position:relative;transition:all .3s}
+.ms-plan.featured{border-color:var(--gold);background:rgba(201,168,76,.05)}
+.ms-plan.featured::before{content:'Mais escolhido';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#080808;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .9rem;border-radius:20px;white-space:nowrap}
+.ms-plan-name{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem}
+.ms-plan-price{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;line-height:1;margin-bottom:.25rem}
+.ms-plan-price span{font-size:1rem;font-weight:400;color:var(--text2)}
+.ms-plan-period{font-size:.8rem;color:var(--text2);margin-bottom:1.5rem}
+.ms-plan-title{font-size:1rem;font-weight:600;margin-bottom:.5rem}
+.ms-plan-desc{font-size:.875rem;color:var(--text2);line-height:1.6;margin-bottom:1.75rem}
+.ms-plan-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;margin-bottom:2rem}
+.ms-plan-list li{font-size:.875rem;color:var(--text2);display:flex;gap:.6rem;align-items:flex-start}
+.ms-plan-list li::before{content:'—';color:var(--gold);flex-shrink:0}
+.ms-plan-cta{width:100%;padding:.75rem;border-radius:6px;font-size:.9rem;font-weight:600;text-align:center;border:1px solid var(--border);color:var(--text);transition:all .2s;cursor:pointer;display:block}
+.ms-plan.featured .ms-plan-cta{background:var(--gold);color:#080808;border-color:var(--gold)}
+.ms-plan-cta:hover{background:rgba(255,255,255,.07)}
+.ms-plan.featured .ms-plan-cta:hover{background:var(--gold2)}
+
+/* TESTIMONIALS */
+.ms-test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.ms-test-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:2rem}
+.ms-test-quote{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;line-height:1.6;color:var(--text);margin-bottom:1.5rem}
+.ms-test-author{display:flex;align-items:center;gap:.75rem}
+.ms-test-avatar{width:42px;height:42px;border-radius:50%;background:rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:var(--gold);flex-shrink:0}
+.ms-test-name{font-size:.9rem;font-weight:600}
+.ms-test-role{font-size:.8rem;color:var(--text2)}
+.ms-test-stars{color:var(--gold);font-size:.9rem;margin-bottom:.35rem;letter-spacing:.05em}
+
+/* FAQ */
+.ms-faq{display:flex;flex-direction:column;gap:.75rem;max-width:760px}
+.ms-faq-item{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.ms-faq-q{padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:.975rem;font-weight:500;transition:background .2s}
+.ms-faq-q:hover{background:rgba(255,255,255,.03)}
+.ms-faq-arrow{color:var(--gold);transition:transform .3s;font-size:1.1rem;flex-shrink:0}
+.ms-faq-item.open .ms-faq-arrow{transform:rotate(180deg)}
+.ms-faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
+.ms-faq-item.open .ms-faq-a{max-height:300px;padding:0 1.5rem 1.25rem}
+.ms-faq-a p{font-size:.9rem;color:var(--text2);line-height:1.7}
+
+/* FINAL CTA */
+.ms-cta-section{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(78,143,212,.05));border:1px solid rgba(201,168,76,.15);border-radius:16px;padding:5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.ms-cta-section::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(201,168,76,.12),transparent 70%);pointer-events:none}
+.ms-cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:600;margin-bottom:1rem;position:relative}
+.ms-cta-sub{font-size:1.05rem;color:var(--text2);margin-bottom:2.5rem;position:relative}
+.ms-cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative}
+.ms-wpp-btn{background:#25d366;color:#fff;padding:1rem 2.2rem;border-radius:6px;font-size:1rem;font-weight:700;display:inline-flex;align-items:center;gap:.6rem;transition:all .2s}
+.ms-wpp-btn:hover{background:#1ab754;transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,211,102,.3)}
+
+/* FOOTER */
+.ms-footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.ms-footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
+.ms-footer-logo span{color:var(--gold)}
+.ms-footer-copy{font-size:.825rem;color:var(--text2)}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ── DEMO SHARED ── */
+.demo-back{position:fixed;top:20px;left:20px;z-index:9999;display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;padding:.5rem 1rem;border-radius:20px;transition:all .2s;cursor:pointer;letter-spacing:.03em}
+
+/* ── DEMO: ODONTOLOGIA ── */
+.d-odonto{--bg:#f7fbff;--bg2:#edf5ff;--bg3:#fff;--text:#0d2d4f;--text2:#4a7a9b;--primary:#0d4f8c;--accent:#00b4a6;--border:#cce0f5;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh}
+.d-odonto .demo-back{background:var(--primary);color:#fff}
+.d-odonto .demo-back:hover{background:#0a3d6e}
+.d-odonto nav{background:var(--bg3);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.d-odonto .nav-logo{font-size:1.3rem;font-weight:700;color:var(--primary)}
+.d-odonto .nav-logo span{color:var(--accent)}
+.d-odonto .nav-links{display:flex;gap:1.5rem;list-style:none}
+.d-odonto .nav-links a{font-size:.875rem;font-weight:500;color:var(--text2);transition:color .2s}
+.d-odonto .nav-links a:hover{color:var(--primary)}
+.d-odonto .nav-cta{background:var(--accent);color:#fff;padding:.5rem 1.2rem;border-radius:5px;font-size:.875rem;font-weight:600}
+.d-odonto .hero{background:linear-gradient(135deg,#e8f4ff 0%,#d0edf8 100%);padding:5rem 5% 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;min-height:80vh}
+@media(max-width:700px){.d-odonto .hero{grid-template-columns:1fr}}
+.d-odonto .hero-tag{display:inline-block;background:rgba(0,180,166,.1);color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border-radius:20px;margin-bottom:1.5rem}
+.d-odonto .hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:700;line-height:1.15;color:var(--primary);margin-bottom:1rem}
+.d-odonto .hero p{color:var(--text2);line-height:1.7;margin-bottom:2rem;font-size:1.05rem}
+.d-odonto .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.d-odonto .btn-primary{background:var(--accent);color:#fff;padding:.85rem 1.8rem;border-radius:6px;font-size:.95rem;font-weight:600;transition:all .2s}
+.d-odonto .btn-primary:hover{background:#009e91;transform:translateY(-2px)}
+.d-odonto .btn-outline{border:2px solid var(--primary);color:var(--primary);padding:.85rem 1.8rem;border-radius:6px;font-size:.95rem;font-weight:600}
+.d-odonto .hero-visual{background:var(--bg3);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(13,79,140,.15);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.d-odonto .section{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.d-odonto .section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--primary);margin-bottom:.75rem}
+.d-odonto .section-sub{color:var(--text2);margin-bottom:3rem;line-height:1.7;font-size:.95rem}
+.d-odonto .servicos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem}
+.d-odonto .servico-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:2rem 1.5rem;text-align:center;transition:all .3s}
+.d-odonto .servico-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,180,166,.12)}
+.d-odonto .servico-icon{font-size:2.5rem;margin-bottom:1rem}
+.d-odonto .servico-name{font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:.5rem}
+.d-odonto .servico-desc{font-size:.85rem;color:var(--text2);line-height:1.5}
+.d-odonto .dra-section{background:var(--bg2);padding:5rem 5%}
+.d-odonto .dra-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:700px){.d-odonto .dra-inner{grid-template-columns:1fr}}
+.d-odonto .dra-photo{background:linear-gradient(135deg,#cce4f7,#a8d4f0);border-radius:16px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:6rem}
+.d-odonto .cred-list{list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
+.d-odonto .cred-list li{display:flex;gap:.75rem;align-items:flex-start;font-size:.9rem;color:var(--text2)}
+.d-odonto .cred-list li::before{content:'✦';color:var(--accent);flex-shrink:0;font-size:.7rem;margin-top:.25rem}
+.d-odonto .test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem;margin-top:2rem}
+.d-odonto .test-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.75rem}
+.d-odonto .test-stars{color:#f5a623;margin-bottom:.75rem;font-size:.9rem}
+.d-odonto .test-text{font-size:.9rem;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:1rem}
+.d-odonto .test-author{font-size:.85rem;font-weight:600;color:var(--primary)}
+.d-odonto .cta-bar{background:linear-gradient(135deg,var(--primary),#1a6bb5);padding:4rem 5%;text-align:center;color:#fff}
+.d-odonto .cta-bar h2{font-size:2rem;font-weight:700;margin-bottom:.75rem}
+.d-odonto .cta-bar p{opacity:.85;margin-bottom:2rem}
+.d-odonto .cta-bar .btn-cta{background:#fff;color:var(--primary);padding:.9rem 2rem;border-radius:6px;font-weight:700;font-size:1rem;transition:all .2s;display:inline-block}
+.d-odonto .cta-bar .btn-cta:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+
+/* ── DEMO: ADVOCACIA ── */
+.d-adv{--bg:#0c1219;--bg2:#111a23;--bg3:#162032;--text:#e8e0d0;--text2:#8a9ab0;--primary:#c9a84c;--accent:#4e8fd4;--border:rgba(255,255,255,.08);background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+.d-adv .demo-back{background:var(--primary);color:#080808}
+.d-adv nav{background:rgba(12,18,25,.9);border-bottom:1px solid var(--border);padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.d-adv .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--text)}
+.d-adv .nav-logo span{color:var(--primary)}
+.d-adv .nav-links{display:flex;gap:2rem;list-style:none}
+.d-adv .nav-links a{font-size:.85rem;font-weight:500;color:var(--text2);letter-spacing:.04em;transition:color .2s}
+.d-adv .nav-links a:hover{color:var(--text)}
+.d-adv .nav-cta{border:1px solid var(--primary);color:var(--primary);padding:.5rem 1.2rem;border-radius:4px;font-size:.85rem;font-weight:600;transition:all .2s}
+.d-adv .nav-cta:hover{background:var(--primary);color:#080808}
+.d-adv .hero{min-height:85vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 5%}
+.d-adv .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.05) 0%,transparent 50%),radial-gradient(ellipse at 80% 50%,rgba(201,168,76,.08),transparent 60%)}
+.d-adv .hero-line{position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(transparent,var(--primary),transparent)}
+.d-adv .hero-content{position:relative;max-width:680px}
+.d-adv .hero-eyebrow{font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.d-adv .hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--primary)}
+.d-adv .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:600;line-height:1.1;margin-bottom:1.25rem;color:var(--text)}
+.d-adv .hero p{font-size:1.05rem;color:var(--text2);line-height:1.75;margin-bottom:2.5rem;max-width:520px}
+.d-adv .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.d-adv .btn-gold{background:var(--primary);color:#080808;padding:.9rem 2rem;border-radius:4px;font-size:.95rem;font-weight:700;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+.d-adv .btn-ghost{border:1px solid var(--border);color:var(--text);padding:.9rem 2rem;border-radius:4px;font-size:.95rem;font-weight:500;transition:all .2s}
+.d-adv .areas-section{padding:5rem 5%;background:var(--bg2)}
+.d-adv .areas-inner{max-width:1100px;margin:0 auto}
+.d-adv .section-label{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:.75rem}
+.d-adv .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;margin-bottom:.75rem}
+.d-adv .section-sub{color:var(--text2);line-height:1.7;margin-bottom:3rem;max-width:520px}
+.d-adv .areas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--border)}
+.d-adv .area-card{background:var(--bg2);padding:2rem 1.75rem;transition:background .2s}
+.d-adv .area-card:hover{background:var(--bg3)}
+.d-adv .area-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--primary);opacity:.4;font-weight:700;line-height:1;margin-bottom:1rem}
+.d-adv .area-name{font-size:1.05rem;font-weight:600;margin-bottom:.6rem;color:var(--text)}
+.d-adv .area-desc{font-size:.875rem;color:var(--text2);line-height:1.6}
+.d-adv .sobre{padding:5rem 5%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:700px){.d-adv .sobre{grid-template-columns:1fr}}
+.d-adv .sobre-visual{position:relative}
+.d-adv .sobre-img{background:linear-gradient(135deg,#162032,#1f2e40);border-radius:8px;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-size:6rem;border:1px solid var(--border)}
+.d-adv .sobre-badge{position:absolute;bottom:-16px;right:-16px;background:var(--primary);color:#080808;padding:1rem 1.25rem;border-radius:8px}
+.d-adv .sobre-badge strong{display:block;font-size:1.5rem;font-weight:700;line-height:1}
+.d-adv .sobre-badge span{font-size:.75rem;font-weight:600}
+.d-adv .sobre-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.d-adv .sobre-stat{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1rem 1.25rem}
+.d-adv .sobre-stat strong{display:block;font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--primary);line-height:1}
+.d-adv .sobre-stat span{font-size:.8rem;color:var(--text2)}
+.d-adv .cta-section{background:var(--bg2);border-top:1px solid var(--border);padding:5rem 5%;text-align:center}
+.d-adv .cta-section h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;margin-bottom:1rem}
+.d-adv .cta-section p{color:var(--text2);margin-bottom:2.5rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
+.d-adv footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.d-adv footer p{font-size:.825rem;color:var(--text2)}
+
+/* ── DEMO: HAMBURGUERIA ── */
+.d-burger{--bg:#120800;--bg2:#1d0e00;--bg3:#291500;--text:#fff5ea;--text2:#b88a6a;--primary:#ff6a00;--accent:#f5d060;--border:rgba(255,106,0,.15);background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+.d-burger .demo-back{background:var(--primary);color:#fff}
+.d-burger nav{background:rgba(18,8,0,.92);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.d-burger .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--accent);letter-spacing:.05em}
+.d-burger .nav-links{display:flex;gap:1.75rem;list-style:none}
+.d-burger .nav-links a{font-size:.875rem;font-weight:500;color:var(--text2);transition:color .2s}
+.d-burger .nav-links a:hover{color:var(--text)}
+.d-burger .nav-cta{background:var(--primary);color:#fff;padding:.5rem 1.25rem;border-radius:5px;font-size:.875rem;font-weight:700;transition:all .2s}
+.d-burger .nav-cta:hover{background:#e05800}
+.d-burger .hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 5%;position:relative;overflow:hidden}
+.d-burger .hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(255,106,0,.15),transparent 70%);pointer-events:none}
+.d-burger .hero-tag{display:inline-block;border:1px solid var(--primary);color:var(--primary);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border-radius:3px;margin-bottom:1.5rem}
+.d-burger .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,6.5rem);font-weight:700;line-height:1.05;margin-bottom:1rem}
+.d-burger .hero h1 span{color:var(--primary)}
+.d-burger .hero p{font-size:1.1rem;color:var(--text2);max-width:480px;line-height:1.7;margin-bottom:2.5rem}
+.d-burger .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.d-burger .btn-fire{background:var(--primary);color:#fff;padding:.9rem 2rem;border-radius:5px;font-size:1rem;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;transition:all .2s}
+.d-burger .btn-fire:hover{background:#e05800;transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,106,0,.35)}
+.d-burger .btn-ghost{border:1px solid var(--text2);color:var(--text2);padding:.9rem 2rem;border-radius:5px;font-size:1rem;font-weight:500;transition:all .2s}
+.d-burger .btn-ghost:hover{border-color:var(--text);color:var(--text)}
+.d-burger .menu-section{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.d-burger .menu-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:.75rem}
+.d-burger .menu-section h2 span{color:var(--primary)}
+.d-burger .menu-sub{color:var(--text2);margin-bottom:3rem;line-height:1.6}
+.d-burger .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.d-burger .menu-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .3s}
+.d-burger .menu-card:hover{border-color:var(--primary);transform:translateY(-4px)}
+.d-burger .menu-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,var(--bg3),#1f1000)}
+.d-burger .menu-body{padding:1.25rem}
+.d-burger .menu-name{font-size:1.05rem;font-weight:700;margin-bottom:.35rem}
+.d-burger .menu-desc{font-size:.825rem;color:var(--text2);line-height:1.5;margin-bottom:.75rem}
+.d-burger .menu-price{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--accent);font-weight:700}
+.d-burger .cta-bar{background:linear-gradient(135deg,var(--bg2),var(--bg3));border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:4rem 5%;text-align:center}
+.d-burger .cta-bar h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;margin-bottom:.75rem}
+.d-burger .cta-bar p{color:var(--text2);margin-bottom:2rem}
+.d-burger footer{background:var(--bg);border-top:1px solid var(--border);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.d-burger footer p{font-size:.825rem;color:var(--text2)}
+.d-burger footer .logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--accent)}
+
+/* ── DEMO: ACADEMIA ── */
+.d-gym{--bg:#050505;--bg2:#0c0c0c;--bg3:#111;--text:#ffffff;--text2:#888;--primary:#00e676;--accent:#ff3d00;--border:rgba(255,255,255,.08);background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh}
+.d-gym .demo-back{background:var(--primary);color:#080808}
+.d-gym nav{background:var(--bg);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.d-gym .nav-logo{font-size:1.4rem;font-weight:800;letter-spacing:.08em;color:var(--text);text-transform:uppercase}
+.d-gym .nav-logo span{color:var(--primary)}
+.d-gym .nav-links{display:flex;gap:1.75rem;list-style:none}
+.d-gym .nav-links a{font-size:.825rem;font-weight:600;color:var(--text2);letter-spacing:.05em;text-transform:uppercase;transition:color .2s}
+.d-gym .nav-links a:hover{color:var(--primary)}
+.d-gym .nav-cta{background:var(--primary);color:#080808;padding:.5rem 1.25rem;border-radius:4px;font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.d-gym .hero{min-height:90vh;display:flex;align-items:center;padding:4rem 5%;position:relative;overflow:hidden}
+.d-gym .hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,230,118,.03) 0px,rgba(0,230,118,.03) 1px,transparent 1px,transparent 80px)}
+.d-gym .hero-content{position:relative;z-index:2;max-width:700px}
+.d-gym .hero-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin-bottom:1.25rem}
+.d-gym .hero h1{font-size:clamp(3rem,7vw,6rem);font-weight:800;line-height:1.05;text-transform:uppercase;margin-bottom:1.25rem}
+.d-gym .hero h1 span{color:var(--primary);display:block}
+.d-gym .hero p{font-size:1.05rem;color:var(--text2);max-width:480px;line-height:1.7;margin-bottom:2.5rem}
+.d-gym .btn-neon{background:var(--primary);color:#080808;padding:1rem 2.2rem;border-radius:4px;font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;display:inline-flex;align-items:center;gap:.5rem;transition:all .2s}
+.d-gym .btn-neon:hover{box-shadow:0 0 30px rgba(0,230,118,.35);transform:translateY(-2px)}
+.d-gym .modalidades{padding:5rem 5%;background:var(--bg2)}
+.d-gym .modalidades-inner{max-width:1100px;margin:0 auto}
+.d-gym .mod-label{font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);margin-bottom:.75rem}
+.d-gym .mod-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;text-transform:uppercase;margin-bottom:3rem}
+.d-gym .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border)}
+.d-gym .mod-card{background:var(--bg2);padding:2rem 1.5rem;transition:background .2s;cursor:pointer}
+.d-gym .mod-card:hover{background:var(--bg3)}
+.d-gym .mod-icon{font-size:2rem;margin-bottom:.75rem}
+.d-gym .mod-name{font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem}
+.d-gym .mod-desc{font-size:.85rem;color:var(--text2);line-height:1.5}
+.d-gym .planos{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.d-gym .planos h2{font-size:2rem;font-weight:800;text-transform:uppercase;margin-bottom:3rem}
+.d-gym .planos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem}
+.d-gym .plano-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:2rem;transition:all .3s}
+.d-gym .plano-card.destaque{border-color:var(--primary)}
+.d-gym .plano-nome{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:.75rem}
+.d-gym .plano-preco{font-size:2.5rem;font-weight:800;line-height:1;margin-bottom:.25rem}
+.d-gym .plano-preco span{font-size:1rem;font-weight:400;color:var(--text2)}
+.d-gym .plano-periodo{font-size:.8rem;color:var(--text2);margin-bottom:1.5rem}
+.d-gym .plano-itens{list-style:none;margin-bottom:1.75rem;display:flex;flex-direction:column;gap:.6rem}
+.d-gym .plano-itens li{font-size:.875rem;color:var(--text2);display:flex;gap:.6rem}
+.d-gym .plano-itens li::before{content:'→';color:var(--primary);flex-shrink:0}
+.d-gym .plano-btn{width:100%;padding:.75rem;border:1px solid var(--border);border-radius:4px;color:var(--text2);font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;transition:all .2s;cursor:pointer;display:block;text-align:center}
+.d-gym .plano-card.destaque .plano-btn{background:var(--primary);color:#080808;border-color:var(--primary)}
+.d-gym .cta-bar{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 5%;text-align:center}
+.d-gym .cta-bar h2{font-size:2.2rem;font-weight:800;text-transform:uppercase;margin-bottom:.75rem}
+.d-gym .cta-bar p{color:var(--text2);margin-bottom:2rem}
+.d-gym footer{background:var(--bg);border-top:1px solid var(--border);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.d-gym footer p{font-size:.8rem;color:var(--text2)}
+
+/* ── DEMO: IMOBILIÁRIA ── */
+.d-imob{--bg:#f5f2ec;--bg2:#ede8df;--bg3:#fff;--text:#1a1510;--text2:#6b6155;--primary:#2c5f4a;--accent:#c9a04a;--border:#d8cfc0;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh}
+.d-imob .demo-back{background:var(--primary);color:#fff}
+.d-imob nav{background:var(--bg3);border-bottom:1px solid var(--border);padding:0 5%;height:70px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 15px rgba(0,0,0,.06)}
+.d-imob .nav-logo{font-size:1.2rem;font-weight:700;color:var(--primary)}
+.d-imob .nav-logo span{color:var(--accent)}
+.d-imob .nav-links{display:flex;gap:1.75rem;list-style:none}
+.d-imob .nav-links a{font-size:.875rem;font-weight:500;color:var(--text2);transition:color .2s}
+.d-imob .nav-links a:hover{color:var(--primary)}
+.d-imob .nav-cta{background:var(--primary);color:#fff;padding:.5rem 1.2rem;border-radius:5px;font-size:.875rem;font-weight:600}
+.d-imob .hero{background:var(--primary);padding:5rem 5% 6rem;color:#fff;position:relative;overflow:hidden}
+.d-imob .hero-overlay{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.d-imob .hero-inner{position:relative;max-width:1100px;margin:0 auto}
+.d-imob .hero-tag{display:inline-block;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border-radius:3px;margin-bottom:1.5rem}
+.d-imob .hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.15;margin-bottom:1rem;max-width:600px}
+.d-imob .hero p{font-size:1.05rem;opacity:.85;line-height:1.7;margin-bottom:2.5rem;max-width:500px}
+.d-imob .hero-search{background:var(--bg3);border-radius:8px;padding:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;max-width:640px;box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.d-imob .hero-search select{flex:1;min-width:140px;padding:.75rem 1rem;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:.9rem;color:var(--text);background:var(--bg)}
+.d-imob .hero-search button{background:var(--accent);color:#fff;padding:.75rem 1.5rem;border-radius:5px;font-size:.9rem;font-weight:700;transition:all .2s;cursor:pointer;border:none;white-space:nowrap}
+.d-imob .hero-search button:hover{background:#b8902e}
+.d-imob .imoveis-section{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.d-imob .section-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.d-imob .section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--text);margin-bottom:.75rem}
+.d-imob .section-sub{color:var(--text2);margin-bottom:3rem;line-height:1.7}
+.d-imob .imoveis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+.d-imob .imovel-card{background:var(--bg3);border-radius:10px;overflow:hidden;border:1px solid var(--border);transition:all .3s}
+.d-imob .imovel-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,.1)}
+.d-imob .imovel-img{height:180px;background:linear-gradient(135deg,var(--bg2),var(--border));display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.d-imob .imovel-tag{position:absolute;top:12px;left:12px;background:var(--primary);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .7rem;border-radius:3px}
+.d-imob .imovel-body{padding:1.5rem}
+.d-imob .imovel-price{font-size:1.5rem;font-weight:700;color:var(--accent);margin-bottom:.25rem}
+.d-imob .imovel-title{font-size:1rem;font-weight:600;margin-bottom:.4rem}
+.d-imob .imovel-local{font-size:.85rem;color:var(--text2);margin-bottom:1rem;display:flex;align-items:center;gap:.4rem}
+.d-imob .imovel-details{display:flex;gap:1rem;font-size:.825rem;color:var(--text2);border-top:1px solid var(--border);padding-top:.9rem}
+.d-imob .diferenciais{background:var(--bg2);padding:5rem 5%}
+.d-imob .diferenciais-inner{max-width:1100px;margin:0 auto}
+.d-imob .dif-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem;margin-top:3rem}
+.d-imob .dif-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1.75rem}
+.d-imob .dif-icon{font-size:2rem;margin-bottom:1rem}
+.d-imob .dif-title{font-size:1rem;font-weight:700;margin-bottom:.5rem;color:var(--primary)}
+.d-imob .dif-text{font-size:.875rem;color:var(--text2);line-height:1.6}
+.d-imob .cta-bar{background:var(--primary);padding:5rem 5%;text-align:center;color:#fff}
+.d-imob .cta-bar h2{font-size:2.2rem;font-weight:700;margin-bottom:.75rem}
+.d-imob .cta-bar p{opacity:.85;margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
+.d-imob .cta-bar .btn{background:var(--accent);color:#fff;padding:.9rem 2rem;border-radius:6px;font-size:1rem;font-weight:700;display:inline-block;transition:all .2s}
+.d-imob footer{background:var(--text);color:var(--bg);padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.d-imob footer p{font-size:.825rem;opacity:.6}
+.d-imob footer .f-logo{font-size:1.1rem;font-weight:700}
+
+/* ── DEMO: SALÃO ── */
+.d-salao{--bg:#faf5f0;--bg2:#f2ebe2;--bg3:#fff;--text:#1a1210;--text2:#8a7060;--primary:#1a1210;--accent:#c17080;--border:#e0d5c8;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh}
+.d-salao .demo-back{background:var(--accent);color:#fff}
+.d-salao nav{background:var(--bg3);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.d-salao .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--primary);letter-spacing:.04em}
+.d-salao .nav-logo span{color:var(--accent)}
+.d-salao .nav-links{display:flex;gap:1.75rem;list-style:none}
+.d-salao .nav-links a{font-size:.875rem;font-weight:500;color:var(--text2);transition:color .2s}
+.d-salao .nav-links a:hover{color:var(--primary)}
+.d-salao .nav-cta{background:var(--accent);color:#fff;padding:.5rem 1.2rem;border-radius:5px;font-size:.875rem;font-weight:600}
+.d-salao .hero{display:grid;grid-template-columns:1fr 1fr;min-height:85vh;align-items:center}
+@media(max-width:700px){.d-salao .hero{grid-template-columns:1fr}}
+.d-salao .hero-left{padding:5rem 5%;background:var(--bg)}
+.d-salao .hero-right{background:linear-gradient(135deg,#f0e0d0,#e8c5b5);display:flex;align-items:center;justify-content:center;font-size:8rem;min-height:400px}
+.d-salao .hero-tag{display:inline-block;color:var(--accent);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid var(--accent);padding-bottom:.25rem;margin-bottom:1.5rem}
+.d-salao .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:600;line-height:1.1;margin-bottom:1rem}
+.d-salao .hero p{color:var(--text2);line-height:1.7;margin-bottom:2rem;max-width:440px}
+.d-salao .btn-book{background:var(--primary);color:#fff;padding:.85rem 1.8rem;border-radius:5px;font-size:.95rem;font-weight:600;display:inline-flex;align-items:center;gap:.5rem;transition:all .2s}
+.d-salao .btn-book:hover{background:#2a1f1a;transform:translateY(-2px)}
+.d-salao .servicos{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.d-salao .servicos h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;margin-bottom:.75rem}
+.d-salao .servicos .sub{color:var(--text2);margin-bottom:3rem;line-height:1.7}
+.d-salao .serv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem}
+.d-salao .serv-card{border:1px solid var(--border);border-radius:8px;padding:1.75rem;background:var(--bg3);transition:all .3s;position:relative;overflow:hidden}
+.d-salao .serv-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transition:transform .3s}
+.d-salao .serv-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.d-salao .serv-card:hover::after{transform:scaleX(1)}
+.d-salao .serv-icon{font-size:2rem;margin-bottom:1rem}
+.d-salao .serv-name{font-size:1rem;font-weight:700;margin-bottom:.4rem;color:var(--primary)}
+.d-salao .serv-price{font-size:.9rem;color:var(--accent);font-weight:600;margin-bottom:.5rem}
+.d-salao .serv-desc{font-size:.85rem;color:var(--text2);line-height:1.5}
+.d-salao .equipe{background:var(--bg2);padding:5rem 5%}
+.d-salao .equipe-inner{max-width:1100px;margin:0 auto}
+.d-salao .equipe h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;margin-bottom:.75rem}
+.d-salao .equipe .sub{color:var(--text2);margin-bottom:3rem}
+.d-salao .equipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.5rem}
+.d-salao .prof-card{background:var(--bg3);border-radius:10px;overflow:hidden;border:1px solid var(--border);text-align:center}
+.d-salao .prof-photo{height:180px;background:linear-gradient(135deg,#f0e0d0,#ddc5b5);display:flex;align-items:center;justify-content:center;font-size:5rem}
+.d-salao .prof-body{padding:1.25rem}
+.d-salao .prof-name{font-size:1rem;font-weight:700;margin-bottom:.3rem}
+.d-salao .prof-role{font-size:.85rem;color:var(--accent);font-weight:500}
+.d-salao .cta-bar{background:var(--primary);padding:4rem 5%;text-align:center;color:#fff}
+.d-salao .cta-bar h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;margin-bottom:.75rem}
+.d-salao .cta-bar p{opacity:.8;margin-bottom:2rem;max-width:420px;margin-left:auto;margin-right:auto}
+.d-salao .cta-bar .btn{background:var(--accent);color:#fff;padding:.85rem 2rem;border-radius:5px;font-size:.95rem;font-weight:700;display:inline-block;transition:all .2s}
+.d-salao footer{background:var(--bg2);border-top:1px solid var(--border);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.d-salao footer p{font-size:.8rem;color:var(--text2)}
+
+/* ── DEMO: MODA ── */
+.d-moda{--bg:#faf8f4;--bg2:#f3efea;--bg3:#fff;--text:#1e1510;--text2:#7a6a5a;--primary:#2a1f15;--accent:#b07040;--border:#e0d5c5;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh}
+.d-moda .demo-back{background:var(--accent);color:#fff}
+.d-moda nav{background:var(--bg3);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.d-moda .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;letter-spacing:.08em;color:var(--primary)}
+.d-moda .nav-links{display:flex;gap:2rem;list-style:none}
+.d-moda .nav-links a{font-size:.825rem;font-weight:500;color:var(--text2);letter-spacing:.04em;text-transform:uppercase;transition:color .2s}
+.d-moda .nav-links a:hover{color:var(--primary)}
+.d-moda .nav-cta{font-size:.825rem;font-weight:600;color:var(--accent);border-bottom:2px solid var(--accent)}
+.d-moda .hero{display:grid;grid-template-columns:1.2fr 1fr;min-height:90vh}
+@media(max-width:700px){.d-moda .hero{grid-template-columns:1fr}}
+.d-moda .hero-left{background:linear-gradient(160deg,#f0e8da,#e5d5c0);display:flex;align-items:center;justify-content:center;font-size:10rem}
+.d-moda .hero-right{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;background:var(--bg)}
+.d-moda .hero-tag{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+.d-moda .hero-tag::before{content:'';width:20px;height:1px;background:var(--accent)}
+.d-moda .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,4vw,3.8rem);font-weight:600;line-height:1.15;margin-bottom:1rem}
+.d-moda .hero p{font-size:1rem;color:var(--text2);line-height:1.7;margin-bottom:2.5rem;max-width:380px}
+.d-moda .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.d-moda .btn-main{background:var(--primary);color:#fff;padding:.85rem 1.8rem;border-radius:3px;font-size:.9rem;font-weight:600;transition:all .2s}
+.d-moda .btn-main:hover{background:var(--accent);transform:translateY(-1px)}
+.d-moda .btn-outline{border:1px solid var(--border);color:var(--text2);padding:.85rem 1.8rem;border-radius:3px;font-size:.9rem;font-weight:500;transition:all .2s}
+.d-moda .btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.d-moda .colecao{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.d-moda .col-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+.d-moda .col-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600}
+.d-moda .col-header a{font-size:.875rem;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:.35rem}
+.d-moda .colecao-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.25rem}
+.d-moda .peca-card{cursor:pointer;transition:all .3s}
+.d-moda .peca-card:hover .peca-img{transform:scale(1.03)}
+.d-moda .peca-img-wrap{border-radius:8px;overflow:hidden;margin-bottom:1rem}
+.d-moda .peca-img{height:260px;background:linear-gradient(135deg,var(--bg2),#ddd0be);display:flex;align-items:center;justify-content:center;font-size:4.5rem;transition:transform .3s}
+.d-moda .peca-name{font-size:.95rem;font-weight:600;margin-bottom:.25rem}
+.d-moda .peca-price{font-size:.9rem;color:var(--accent);font-weight:600}
+.d-moda .sobre{background:var(--bg2);padding:5rem 5%}
+.d-moda .sobre-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:700px){.d-moda .sobre-inner{grid-template-columns:1fr}}
+.d-moda .sobre-img{border-radius:8px;background:linear-gradient(135deg,#e8dace,#d5c0a8);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:8rem}
+.d-moda .sobre-tag{font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.d-moda .sobre h2{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:600;margin-bottom:1.25rem;line-height:1.2}
+.d-moda .sobre p{color:var(--text2);line-height:1.8;margin-bottom:1.5rem}
+.d-moda .cta-bar{background:var(--primary);padding:5rem 5%;text-align:center;color:#fff}
+.d-moda .cta-bar h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;margin-bottom:.75rem}
+.d-moda .cta-bar p{opacity:.75;margin-bottom:2rem;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.7}
+.d-moda .cta-bar .btn{background:var(--accent);color:#fff;padding:.85rem 2rem;border-radius:3px;font-size:.95rem;font-weight:600;display:inline-block;transition:all .2s}
+.d-moda footer{background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 5%;text-align:center}
+.d-moda footer p{font-size:.825rem;color:var(--text2)}
+
+/* ── DEMO: REFORMAS ── */
+.d-reform{--bg:#f6f8fa;--bg2:#edf1f5;--bg3:#fff;--text:#0f1d2e;--text2:#5a7490;--primary:#1e3a5f;--accent:#e85d04;--border:#ccd8e5;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh}
+.d-reform .demo-back{background:var(--accent);color:#fff}
+.d-reform nav{background:var(--bg3);border-bottom:1px solid var(--border);padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.d-reform .nav-logo{font-size:1.2rem;font-weight:800;color:var(--primary)}
+.d-reform .nav-logo span{color:var(--accent)}
+.d-reform .nav-links{display:flex;gap:1.75rem;list-style:none}
+.d-reform .nav-links a{font-size:.875rem;font-weight:500;color:var(--text2);transition:color .2s}
+.d-reform .nav-links a:hover{color:var(--primary)}
+.d-reform .nav-cta{background:var(--accent);color:#fff;padding:.5rem 1.2rem;border-radius:5px;font-size:.875rem;font-weight:700;transition:all .2s}
+.d-reform .nav-cta:hover{background:#c04a00}
+.d-reform .hero{background:var(--primary);padding:5rem 5% 4rem;min-height:75vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.d-reform .hero-bg{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.01) 0,rgba(255,255,255,.01) 1px,transparent 1px,transparent 12px)}
+.d-reform .hero-content{position:relative;z-index:2;max-width:680px}
+.d-reform .hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,93,4,.15);border:1px solid rgba(232,93,4,.3);color:#ff9a60;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .9rem;border-radius:4px;margin-bottom:1.5rem}
+.d-reform .hero h1{font-size:clamp(2.5rem,5.5vw,4.5rem);font-weight:800;line-height:1.1;color:#fff;margin-bottom:1rem}
+.d-reform .hero h1 span{color:var(--accent)}
+.d-reform .hero p{font-size:1.05rem;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:2.5rem;max-width:520px}
+.d-reform .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.d-reform .btn-cta{background:var(--accent);color:#fff;padding:.9rem 2rem;border-radius:5px;font-size:1rem;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;transition:all .2s}
+.d-reform .btn-cta:hover{background:#c04a00;transform:translateY(-2px);box-shadow:0 8px 25px rgba(232,93,4,.3)}
+.d-reform .btn-outline{border:2px solid rgba(255,255,255,.25);color:#fff;padding:.9rem 2rem;border-radius:5px;font-size:1rem;font-weight:600;transition:all .2s}
+.d-reform .btn-outline:hover{border-color:rgba(255,255,255,.6)}
+.d-reform .servicos{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.d-reform .section-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.d-reform .section-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:.75rem}
+.d-reform .section-sub{color:var(--text2);margin-bottom:3rem;line-height:1.7}
+.d-reform .serv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.d-reform .serv-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:2rem;transition:all .3s}
+.d-reform .serv-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.d-reform .serv-icon{font-size:2.2rem;margin-bottom:1rem}
+.d-reform .serv-name{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;color:var(--primary)}
+.d-reform .serv-desc{font-size:.875rem;color:var(--text2);line-height:1.6}
+.d-reform .portfolio{background:var(--bg2);padding:5rem 5%}
+.d-reform .portfolio-inner{max-width:1100px;margin:0 auto}
+.d-reform .portfolio h2{font-size:2rem;font-weight:800;margin-bottom:.75rem}
+.d-reform .portfolio .sub{color:var(--text2);margin-bottom:3rem;line-height:1.7}
+.d-reform .ba-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.d-reform .ba-card{background:var(--bg3);border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.d-reform .ba-imgs{display:grid;grid-template-columns:1fr 1fr}
+.d-reform .ba-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.d-reform .ba-img.before{background:#e8e0d8}
+.d-reform .ba-img.after{background:linear-gradient(135deg,#d0e8f0,#b8d8e8)}
+.d-reform .ba-body{padding:1.25rem}
+.d-reform .ba-title{font-size:.95rem;font-weight:700;margin-bottom:.3rem}
+.d-reform .ba-desc{font-size:.825rem;color:var(--text2);margin-bottom:.75rem}
+.d-reform .ba-badge{display:inline-block;background:rgba(232,93,4,.1);color:var(--accent);font-size:.75rem;font-weight:700;padding:.25rem .6rem;border-radius:3px}
+.d-reform .test-section{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.d-reform .test-section h2{font-size:2rem;font-weight:800;margin-bottom:3rem}
+.d-reform .test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.d-reform .test-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:1.75rem}
+.d-reform .test-stars{color:var(--accent);font-size:.9rem;margin-bottom:.75rem}
+.d-reform .test-text{font-size:.9rem;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:1rem}
+.d-reform .test-author{font-size:.85rem;font-weight:700;color:var(--primary)}
+.d-reform .cta-bar{background:var(--accent);padding:5rem 5%;text-align:center;color:#fff}
+.d-reform .cta-bar h2{font-size:2.2rem;font-weight:800;margin-bottom:.75rem}
+.d-reform .cta-bar p{opacity:.9;margin-bottom:2rem;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.7}
+.d-reform .cta-bar .btn{background:#fff;color:var(--accent);padding:.9rem 2.2rem;border-radius:5px;font-size:1rem;font-weight:800;display:inline-block;transition:all .2s}
+.d-reform .cta-bar .btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.d-reform footer{background:var(--primary);border-top:1px solid rgba(255,255,255,.1);padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:rgba(255,255,255,.7)}
+.d-reform footer p{font-size:.825rem}
+.d-reform footer .f-logo{color:#fff;font-weight:800}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .ms-navlinks{display:none}
+  .ms-hero h1{font-size:2.4rem}
+  .ms-ba{grid-template-columns:1fr}
+  .d-adv .sobre,.d-adv .hero-content{max-width:100%}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ═══════════════════════════════════════════
+//  ROUTER
+// ═══════════════════════════════════════════
+const pages = {
+  main: getMain,
+  'demo-odonto': getDemoOdonto,
+  'demo-advocacia': getDemoAdvocacia,
+  'demo-burger': getDemoBurger,
+  'demo-academia': getDemoAcademia,
+  'demo-imob': getDemoImob,
+  'demo-salao': getDemoSalao,
+  'demo-moda': getDemoModa,
+  'demo-reformas': getDemoReformas,
+};
+
+function navigate(page) {
+  const app = document.getElementById('app');
+  app.classList.add('fade');
+  setTimeout(() => {
+    const fn = pages[page] || getMain;
+    app.innerHTML = fn();
+    window.scrollTo({top:0,behavior:'instant'});
+    app.classList.remove('fade');
+    setTimeout(initReveal, 80);
+    initFAQ();
+  }, 200);
+}
+
+window.addEventListener('hashchange', () => navigate(location.hash.slice(1)||'main'));
+window.navigate = navigate;
+
+// ═══════════════════════════════════════════
+//  ANIMATIONS
+// ═══════════════════════════════════════════
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+  }, {threshold:.12});
+  els.forEach(el => io.observe(el));
+}
+
+function initFAQ() {
+  document.querySelectorAll('.ms-faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.ms-faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.ms-faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+}
+
+// ═══════════════════════════════════════════
+//  MAIN SITE
+// ═══════════════════════════════════════════
+function getMain() {
+  return `
+<div class="ms">
+
+<!-- NAV -->
+<nav class="ms-nav">
+  <a href="#main" onclick="navigate('main')" class="ms-logo">Presença<span>Web</span></a>
+  <ul class="ms-navlinks">
+    <li><a href="#por-que">Por quê?</a></li>
+    <li><a href="#exemplos">Exemplos</a></li>
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#planos">Planos</a></li>
+  </ul>
+  <a href="https://wa.me/5519999999999?text=Ol%C3%A1%2C+quero+solicitar+um+or%C3%A7amento" target="_blank" class="ms-nav-cta">Solicitar orçamento</a>
+</nav>
+
+<!-- HERO -->
+<section class="ms-hero">
+  <div class="ms-hero-bg"></div>
+  <div class="ms-hero-grid"></div>
+  <div class="ms-hero-content">
+    <div class="ms-hero-tag">Sites Profissionais Para Negócios Locais</div>
+    <h1>Seu cliente pesquisa<br><em>antes de chamar.</em></h1>
+    <p class="ms-hero-sub">
+      Quando ele digita seu nome no Google — o que encontra?<br>
+      <strong>Um site profissional transforma curiosidade em contato, visitante em cliente.</strong>
+    </p>
+    <div class="ms-hero-ctas">
+      <a href="https://wa.me/5519999999999?text=Ol%C3%A1%2C+quero+solicitar+um+or%C3%A7amento" target="_blank" class="ms-btn-primary">Quero meu site ↗</a>
+      <a href="#exemplos" class="ms-btn-secondary">Ver exemplos por nicho ↓</a>
+    </div>
+  </div>
+  <div class="ms-hero-scroll">Role para baixo</div>
+</section>
+
+<!-- POR QUÊ -->
+<section class="ms-section" id="por-que" style="background:var(--bg2)">
+  <div class="ms-section-inner">
+    <div class="ms-section-tag reveal">A realidade digital</div>
+    <h2 class="ms-section-title reveal reveal-delay-1">Por que sua empresa<br><em>precisa de um site?</em></h2>
+    <p class="ms-section-sub reveal reveal-delay-2">
+      Enquanto você lê isso, seus clientes em potencial estão pesquisando online. Ter só rede social não é o suficiente.
+    </p>
+    <div class="ms-proof-grid">
+      <div class="ms-proof-card reveal reveal-delay-1">
+        <div class="ms-proof-stat">98%</div>
+        <div class="ms-proof-text">dos consumidores usam a internet para encontrar negócios locais, segundo levantamento anual sobre comportamento do consumidor local.</div>
+        <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" target="_blank" class="ms-proof-link">Ver estudo BrightLocal →</a>
+      </div>
+      <div class="ms-proof-card reveal reveal-delay-2">
+        <div class="ms-proof-stat">75%</div>
+        <div class="ms-proof-text">dos usuários admitem julgar a credibilidade de uma empresa pela aparência do seu site, conforme pesquisa da Universidade Stanford sobre credibilidade online.</div>
+        <a href="https://credibility.stanford.edu/" target="_blank" class="ms-proof-link">Ver pesquisa Stanford →</a>
+      </div>
+      <div class="ms-proof-card reveal reveal-delay-3">
+        <div class="ms-proof-stat">53%</div>
+        <div class="ms-proof-text">dos usuários mobile abandonam um site se ele demorar mais de 3 segundos para carregar — velocidade é conversão, não detalhe técnico.</div>
+        <a href="https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/" target="_blank" class="ms-proof-link">Ver estudo Google →</a>
+      </div>
+      <div class="ms-proof-card reveal reveal-delay-4">
+        <div class="ms-proof-stat">160M+</div>
+        <div class="ms-proof-text">de brasileiros têm acesso à internet, representando mais de 84% da população. Seu cliente está online. O IBGE confirma essa transformação digital.</div>
+        <a href="https://www.ibge.gov.br/estatisticas/sociais/populacao/17270-pnad-continua.html" target="_blank" class="ms-proof-link">Ver dados IBGE →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXEMPLOS -->
+<section class="ms-section" id="exemplos">
+  <div class="ms-section-inner">
+    <div class="ms-section-tag reveal">Demonstrações por nicho</div>
+    <h2 class="ms-section-title reveal reveal-delay-1">Veja como seria o site<br><em>do seu negócio</em></h2>
+    <p class="ms-section-sub reveal reveal-delay-2">
+      Cada segmento tem suas particularidades. Criamos sites com identidade visual e copy pensados especificamente para o seu mercado.
+    </p>
+    <div class="ms-nicho-grid">
+      <div class="ms-nicho-card reveal reveal-delay-1" onclick="navigate('demo-odonto')">
+        <div class="ms-nicho-icon">🦷</div>
+        <div class="ms-nicho-name">Clínica Odontológica</div>
+        <div class="ms-nicho-desc">Transmita confiança, facilite agendamentos e apresente sua equipe antes da consulta.</div>
+        <div class="ms-nicho-btn">Ver demonstração →</div>
+      </div>
+      <div class="ms-nicho-card reveal reveal-delay-2" onclick="navigate('demo-advocacia')">
+        <div class="ms-nicho-icon">⚖️</div>
+        <div class="ms-nicho-name">Advocacia</div>
+        <div class="ms-nicho-desc">Autoridade e seriedade desde o primeiro clique. Destaque suas áreas e conquiste a confiança do cliente.</div>
+        <div class="ms-nicho-btn">Ver demonstração →</div>
+      </div>
+      <div class="ms-nicho-card reveal reveal-delay-3" onclick="navigate('demo-burger')">
+        <div class="ms-nicho-icon">🍔</div>
+        <div class="ms-nicho-name">Restaurante & Hamburgueria</div>
+        <div class="ms-nicho-desc">Cardápio digital, ambiente mostrado em fotos e pedido ou delivery facilitado.</div>
+        <div class="ms-nicho-btn">Ver demonstração →</div>
+      </div>
+      <div class="ms-nicho-card reveal reveal-delay-4" onclick="navigate('demo-academia')">
+        <div class="ms-nicho-icon">💪</div>
+        <div class="ms-nicho-name">Academia & Personal Trainer</div>
+        <div class="ms-nicho-desc">Modalidades, planos e transformações que convencem o visitante a dar o primeiro passo.</div>
+        <div class="ms-nicho-btn">Ver demonstração →</div>
+      </div>
+      <div class="ms-nicho-card reveal reveal-delay-1" onclick="navigate('demo-imob')">
+        <div class="ms-nicho-icon">🏠</div>
+        <div class="ms-nicho-name">Imobiliária</div>
+        <div class="ms-nicho-desc">Vitrine de imóveis profissional com busca, detalhes completos e captação de leads qualificados.</div>
+        <div class="ms-nicho-btn">Ver demonstração →</div>
+      </div>
+      <div class="ms-nicho-card reveal reveal-delay-2" onclick="navigate('demo-salao')">
+        <div class="ms-nicho-icon">✂️</div>
+        <div class="ms-nicho-name">Salão & Barbearia</div>
+        <div class="ms-nicho-desc">Portfólio de trabalhos, equipe, tabela de serviços e link direto para agendamento.</div>
+        <div class="ms-nicho-btn">Ver demonstração →</div>
+      </div>
+      <div class="ms-nicho-card reveal reveal-delay-3" onclick="navigate('demo-moda')">
+        <div class="ms-nicho-icon">👗</div>
+        <div class="ms-nicho-name">Loja de Roupas</div>
+        <div class="ms-nicho-desc">Coleção apresentada com estética editorial, vitrine profissional e conversão para venda.</div>
+        <div class="ms-nicho-btn">Ver demonstração →</div>
+      </div>
+      <div class="ms-nicho-card reveal reveal-delay-4" onclick="navigate('demo-reformas')">
+        <div class="ms-nicho-icon">🔧</div>
+        <div class="ms-nicho-name">Reformas & Serviços</div>
+        <div class="ms-nicho-desc">Portfólio de obras, serviços, depoimentos reais e formulário de orçamento rápido.</div>
+        <div class="ms-nicho-btn">Ver demonstração →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE FAZ -->
+<section class="ms-section" style="background:var(--bg2)">
+  <div class="ms-section-inner">
+    <div class="ms-section-tag reveal">Impacto real no seu negócio</div>
+    <h2 class="ms-section-title reveal reveal-delay-1">O que um site profissional<br><em>pode fazer por você</em></h2>
+    <p class="ms-section-sub reveal reveal-delay-2">Não é só uma página bonita. É uma ferramenta de negócio que trabalha enquanto você dorme.</p>
+    <div class="ms-feat-grid">
+      <div class="ms-feat-card reveal reveal-delay-1">
+        <div class="ms-feat-icon">🏆</div>
+        <div class="ms-feat-title">Credibilidade imediata</div>
+        <div class="ms-feat-text">Sua empresa com site próprio transmite mais seriedade do que um negócio que só existe nas redes sociais. A primeira impressão acontece online, antes do contato.</div>
+      </div>
+      <div class="ms-feat-card reveal reveal-delay-2">
+        <div class="ms-feat-icon">🔍</div>
+        <div class="ms-feat-title">Presença no Google</div>
+        <div class="ms-feat-text">Um site otimizado aparece quando alguém pesquisa seu serviço na sua cidade. "Dentista em Campinas" — você quer estar lá. Sem site, essa oportunidade é de quem tem.</div>
+      </div>
+      <div class="ms-feat-card reveal reveal-delay-3">
+        <div class="ms-feat-icon">📲</div>
+        <div class="ms-feat-title">Geração de leads 24/7</div>
+        <div class="ms-feat-text">Formulários, botão de WhatsApp e CTAs bem posicionados captam contatos de clientes interessados — mesmo quando você não está disponível.</div>
+      </div>
+      <div class="ms-feat-card reveal reveal-delay-1">
+        <div class="ms-feat-icon">📱</div>
+        <div class="ms-feat-title">Experiência mobile perfeita</div>
+        <div class="ms-feat-text">Mais de 70% das buscas locais são feitas por celular. Sites construídos com mobile-first garantem que seu cliente tenha uma experiência impecável em qualquer dispositivo.</div>
+      </div>
+      <div class="ms-feat-card reveal reveal-delay-2">
+        <div class="ms-feat-icon">👑</div>
+        <div class="ms-feat-title">Autoridade de mercado</div>
+        <div class="ms-feat-text">Um site bem feito posiciona sua empresa como referência no seu segmento. Você aparece maior, mais preparado e mais confiável do que concorrentes sem presença digital.</div>
+      </div>
+      <div class="ms-feat-card reveal reveal-delay-3">
+        <div class="ms-feat-icon">⚡</div>
+        <div class="ms-feat-title">Velocidade de conversão</div>
+        <div class="ms-feat-text">Da visita ao contato em segundos. CTAs estratégicos, layout intuitivo e navegação clara transformam interesse em ação — sem atrito, sem demora.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES DEPOIS -->
+<section class="ms-section">
+  <div class="ms-section-inner">
+    <div class="ms-section-tag reveal">Transformação digital</div>
+    <h2 class="ms-section-title reveal reveal-delay-1">Antes e depois da<br><em>presença profissional</em></h2>
+    <p class="ms-section-sub reveal reveal-delay-2">A diferença entre aparecer e impressionar. Entre existir e converter.</p>
+    <div class="ms-ba reveal">
+      <div class="ms-ba-col ms-ba-before">
+        <div class="ms-ba-label">Sem site profissional</div>
+        <ul class="ms-ba-list">
+          <li>Depende só de Instagram e WhatsApp, sem presença no Google</li>
+          <li>Cliente pesquisa seu serviço e encontra o concorrente que tem site</li>
+          <li>Parece menor e menos preparado do que empresas com presença digital</li>
+          <li>Sem formulário: perde leads de pessoas que não querem ligar</li>
+          <li>Informações espalhadas e difíceis de encontrar</li>
+          <li>Sem prova social concentrada: avaliações, portfólio, diferenciais</li>
+          <li>Disponível somente quando você está online</li>
+        </ul>
+      </div>
+      <div class="ms-ba-col ms-ba-after">
+        <div class="ms-ba-label">Com site profissional</div>
+        <ul class="ms-ba-list">
+          <li>Aparece no Google quando pesquisam seu serviço na sua cidade</li>
+          <li>Primeiro a ser encontrado e o mais profissional na comparação</li>
+          <li>Transmite confiança imediata — parece maior e mais sério</li>
+          <li>Formulários e botão de WhatsApp captam leads automaticamente</li>
+          <li>Todas as informações organizadas em um único lugar profissional</li>
+          <li>Depoimentos, portfólio e credenciais reunidos com impacto visual</li>
+          <li>Trabalhando para você 24 horas por dia, 7 dias por semana</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="ms-section" id="como-funciona" style="background:var(--bg2)">
+  <div class="ms-section-inner">
+    <div class="ms-section-tag reveal">Processo simples</div>
+    <h2 class="ms-section-title reveal reveal-delay-1">Como funciona<br><em>do início ao ar</em></h2>
+    <p class="ms-section-sub reveal reveal-delay-2">Sem complicação, sem mistério. Em semanas, não meses.</p>
+    <div style="max-width:620px" class="reveal">
+      <div class="ms-steps">
+        <div class="ms-step">
+          <div class="ms-step-num">01</div>
+          <div class="ms-step-body">
+            <div class="ms-step-title">Briefing e descoberta</div>
+            <div class="ms-step-text">Entendemos seu negócio, seu público-alvo, seus concorrentes e seus objetivos. Esse alinhamento garante um site pensado para os seus resultados.</div>
+          </div>
+        </div>
+        <div class="ms-step">
+          <div class="ms-step-num">02</div>
+          <div class="ms-step-body">
+            <div class="ms-step-title">Criação e design</div>
+            <div class="ms-step-text">Desenvolvemos o layout com identidade visual coerente com sua marca, copy focado em conversão e estrutura pensada para o Google.</div>
+          </div>
+        </div>
+        <div class="ms-step">
+          <div class="ms-step-num">03</div>
+          <div class="ms-step-body">
+            <div class="ms-step-title">Revisão e ajustes</div>
+            <div class="ms-step-text">Você analisa, sugere alterações, e nós refinamos até você aprovar. Incluímos rodadas de revisão no processo.</div>
+          </div>
+        </div>
+        <div class="ms-step">
+          <div class="ms-step-num">04</div>
+          <div class="ms-step-body">
+            <div class="ms-step-title">Publicação com domínio</div>
+            <div class="ms-step-text">Configuramos domínio, hospedagem e publicamos o site. Testamos tudo: mobile, velocidade, formulários e SEO básico.</div>
+          </div>
+        </div>
+        <div class="ms-step">
+          <div class="ms-step-num">05</div>
+          <div class="ms-step-body">
+            <div class="ms-step-title">Suporte e evolução</div>
+            <div class="ms-step-text">Acompanhamos após o lançamento. Dúvidas, atualizações de conteúdo e melhorias fazem parte do relacionamento, não são extras.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="ms-section" id="planos">
+  <div class="ms-section-inner">
+    <div class="ms-section-tag reveal">Formatos de entrega</div>
+    <h2 class="ms-section-title reveal reveal-delay-1">Escolha o formato<br><em>ideal para seu negócio</em></h2>
+    <p class="ms-section-sub reveal reveal-delay-2">Do menor orçamento ao projeto mais completo. Cada formato entrega resultado real.</p>
+    <div class="ms-plans-grid">
+      <div class="ms-plan reveal reveal-delay-1">
+        <div class="ms-plan-name">Landing Page</div>
+        <div class="ms-plan-price">R$ 997<span></span></div>
+        <div class="ms-plan-period">pagamento único</div>
+        <div class="ms-plan-title">Converter e captar leads</div>
+        <div class="ms-plan-desc">Página única e focada em conversão. Ideal para quem quer captar contatos, promover um serviço ou lançar uma oferta.</div>
+        <ul class="ms-plan-list">
+          <li>1 página completa responsiva</li>
+          <li>Formulário de captação</li>
+          <li>Botão WhatsApp integrado</li>
+          <li>SEO on-page básico</li>
+          <li>Domínio + hospedagem 1 ano</li>
+        </ul>
+        <a href="https://wa.me/5519999999999?text=Quero+saber+mais+sobre+a+Landing+Page" target="_blank" class="ms-plan-cta">Solicitar orçamento →</a>
+      </div>
+      <div class="ms-plan featured reveal reveal-delay-2">
+        <div class="ms-plan-name">Site Institucional</div>
+        <div class="ms-plan-price">R$ 1.997<span></span></div>
+        <div class="ms-plan-period">pagamento único</div>
+        <div class="ms-plan-title">Presença digital completa</div>
+        <div class="ms-plan-desc">Site com múltiplas páginas que apresenta sua empresa, serviços, equipe e contato de forma profissional e estratégica.</div>
+        <ul class="ms-plan-list">
+          <li>Até 6 páginas personalizadas</li>
+          <li>Blog ou notícias opcional</li>
+          <li>Google Analytics configurado</li>
+          <li>Integração Google Maps</li>
+          <li>SEO completo + sitemap</li>
+          <li>Domínio + hospedagem 1 ano</li>
+        </ul>
+        <a href="https://wa.me/5519999999999?text=Quero+saber+mais+sobre+o+Site+Institucional" target="_blank" class="ms-plan-cta">Solicitar orçamento →</a>
+      </div>
+      <div class="ms-plan reveal reveal-delay-3">
+        <div class="ms-plan-name">Catálogo Digital</div>
+        <div class="ms-plan-price">R$ 2.497<span></span></div>
+        <div class="ms-plan-period">pagamento único</div>
+        <div class="ms-plan-title">Produtos e serviços em destaque</div>
+        <div class="ms-plan-desc">Ideal para lojas, restaurantes e prestadores que precisam apresentar portfólio, cardápio ou catálogo de forma visual e organizada.</div>
+        <ul class="ms-plan-list">
+          <li>Catálogo com até 50 itens</li>
+          <li>Filtros por categoria</li>
+          <li>Integração pedido via WhatsApp</li>
+          <li>Painel de edição de conteúdo</li>
+          <li>SEO completo + sitemap</li>
+          <li>Domínio + hospedagem 1 ano</li>
+        </ul>
+        <a href="https://wa.me/5519999999999?text=Quero+saber+mais+sobre+o+Cat%C3%A1logo+Digital" target="_blank" class="ms-plan-cta">Solicitar orçamento →</a>
+      </div>
+      <div class="ms-plan reveal reveal-delay-4">
+        <div class="ms-plan-name">Projeto Personalizado</div>
+        <div class="ms-plan-price">Sob<span></span></div>
+        <div class="ms-plan-period">consulta — fale conosco</div>
+        <div class="ms-plan-title">Funcionalidades especiais</div>
+        <div class="ms-plan-desc">Agendamento online, área de membros, e-commerce completo, múltiplos idiomas ou integrações específicas para o seu modelo de negócio.</div>
+        <ul class="ms-plan-list">
+          <li>Escopo definido por projeto</li>
+          <li>Agendamento, e-commerce, membros</li>
+          <li>Integrações e APIs customizadas</li>
+          <li>Suporte premium incluso</li>
+          <li>Prazo negociado por escopo</li>
+        </ul>
+        <a href="https://wa.me/5519999999999?text=Quero+conversar+sobre+um+projeto+personalizado" target="_blank" class="ms-plan-cta">Falar sobre meu projeto →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="ms-section" style="background:var(--bg2)">
+  <div class="ms-section-inner">
+    <div class="ms-section-tag reveal">Quem já transformou</div>
+    <h2 class="ms-section-title reveal reveal-delay-1">Resultados que<br><em>falam por si</em></h2>
+    <p class="ms-section-sub reveal reveal-delay-2">Negócios reais, transformações concretas.</p>
+    <div class="ms-test-grid">
+      <div class="ms-test-card reveal reveal-delay-1">
+        <div class="ms-test-stars">★★★★★</div>
+        <div class="ms-test-quote">"Antes dependia só do boca a boca. Hoje recebo pedidos de orçamento pelo formulário toda semana, de clientes que nem conhecia."</div>
+        <div class="ms-test-author">
+          <div class="ms-test-avatar">CA</div>
+          <div>
+            <div class="ms-test-name">Carlos Almeida</div>
+            <div class="ms-test-role">ConstroPro Reformas — Campinas</div>
+          </div>
+        </div>
+      </div>
+      <div class="ms-test-card reveal reveal-delay-2">
+        <div class="ms-test-stars">★★★★★</div>
+        <div class="ms-test-quote">"Nossa clínica triplicou os agendamentos online nos primeiros três meses. Os pacientes chegam já conhecendo a nossa equipe e muito mais tranquilos."</div>
+        <div class="ms-test-author">
+          <div class="ms-test-avatar">DA</div>
+          <div>
+            <div class="ms-test-name">Dra. Amanda Fonseca</div>
+            <div class="ms-test-role">Clínica Sorriso Pleno — Indaiatuba</div>
+          </div>
+        </div>
+      </div>
+      <div class="ms-test-card reveal reveal-delay-3">
+        <div class="ms-test-stars">★★★★★</div>
+        <div class="ms-test-quote">"Meus clientes chegam sabendo exatamente o que ofereço. A percepção do meu trabalho mudou completamente. Fechei contratos maiores depois do site."</div>
+        <div class="ms-test-author">
+          <div class="ms-test-avatar">RF</div>
+          <div>
+            <div class="ms-test-name">Rafael Figueiredo</div>
+            <div class="ms-test-role">Personal Trainer — São Paulo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="ms-section">
+  <div class="ms-section-inner">
+    <div class="ms-section-tag reveal">Dúvidas frequentes</div>
+    <h2 class="ms-section-title reveal reveal-delay-1">Respostas para as<br><em>objeções mais comuns</em></h2>
+    <div class="ms-faq reveal reveal-delay-2">
+      <div class="ms-faq-item">
+        <div class="ms-faq-q">
+          <span>"Só ter Instagram não basta?"</span>
+          <span class="ms-faq-arrow">▾</span>
+        </div>
+        <div class="ms-faq-a"><p>Instagram é ótimo para engajamento, mas não aparece da mesma forma no Google para buscas locais. Um site próprio é indexado, você controla completamente o conteúdo e ele transmite um nível de credibilidade que rede social não alcança. Os dois se complementam — mas o site é a base.</p></div>
+      </div>
+      <div class="ms-faq-item">
+        <div class="ms-faq-q">
+          <span>"Meu negócio é pequeno. Vale a pena investir?"</span>
+          <span class="ms-faq-arrow">▾</span>
+        </div>
+        <div class="ms-faq-a"><p>Especialmente por ser pequeno, você precisa parecer maior. Um site profissional coloca seu negócio no mesmo nível visual de empresas maiores. O custo de não ter site é perder clientes para quem tem — clientes que você nunca vai saber que existiram.</p></div>
+      </div>
+      <div class="ms-faq-item">
+        <div class="ms-faq-q">
+          <span>"Quanto tempo leva para ficar pronto?"</span>
+          <span class="ms-faq-arrow">▾</span>
+        </div>
+        <div class="ms-faq-a"><p>Landing pages podem ir ao ar em 5 a 7 dias úteis. Sites institucionais completos levam em média 15 a 21 dias úteis. O prazo depende também de quanto você demora para nos enviar conteúdo (textos, fotos, informações sobre o negócio).</p></div>
+      </div>
+      <div class="ms-faq-item">
+        <div class="ms-faq-q">
+          <span>"Preciso saber programar para manter o site?"</span>
+          <span class="ms-faq-arrow">▾</span>
+        </div>
+        <div class="ms-faq-a"><p>Não. Entregamos o site com uma interface de edição simples para quem quiser manter textos e imagens, ou incluímos suporte para isso. Você cuida do seu negócio — nós cuidamos da parte técnica.</p></div>
+      </div>
+      <div class="ms-faq-item">
+        <div class="ms-faq-q">
+          <span>"Vocês fazem o texto do site ou preciso fornecer?"</span>
+          <span class="ms-faq-arrow">▾</span>
+        </div>
+        <div class="ms-faq-a"><p>Cuidamos de toda a copy do site. Criamos os textos com foco em conversão e adequados ao seu segmento. Você nos fornece as informações sobre o negócio — nós transformamos em copy estratégica.</p></div>
+      </div>
+      <div class="ms-faq-item">
+        <div class="ms-faq-q">
+          <span>"E se eu não gostar do resultado?"</span>
+          <span class="ms-faq-arrow">▾</span>
+        </div>
+        <div class="ms-faq-a"><p>Incluímos rodadas de revisão antes de publicar qualquer coisa. O processo é colaborativo — você valida o layout antes de entrar em desenvolvimento. Seu site só vai ao ar após sua aprovação final.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="ms-section">
+  <div class="ms-section-inner">
+    <div class="ms-cta-section reveal">
+      <h2 class="ms-cta-title">Sua empresa pode estar<br><em>perdendo clientes agora.</em></h2>
+      <p class="ms-cta-sub">Enquanto você não tem site, quem tem está captando os clientes que seriam seus.<br>Comece hoje. É mais simples e mais rápido do que você pensa.</p>
+      <div class="ms-cta-btns">
+        <a href="https://wa.me/5519999999999?text=Ol%C3%A1%2C+quero+solicitar+um+or%C3%A7amento+para+meu+site" target="_blank" class="ms-wpp-btn">
+          💬 Falar no WhatsApp agora
+        </a>
+        <a href="#exemplos" class="ms-btn-secondary">Ver exemplos por nicho</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ms-footer" style="background:var(--bg2);border-top:1px solid var(--border);padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+  <div class="ms-footer-logo">Presença<span>Web</span></div>
+  <p class="ms-footer-copy">Sites profissionais para negócios locais e pequenas empresas.</p>
+  <p class="ms-footer-copy">© 2025 PresençaWeb. Todos os direitos reservados.</p>
+</footer>
+
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  DEMO: ODONTOLOGIA
+// ═══════════════════════════════════════════
+function getDemoOdonto() {
+  return `<div class="d-odonto">
+<button class="demo-back" onclick="navigate('main')">← Voltar ao site principal</button>
+<nav>
+  <a href="#" class="nav-logo">Sorriso<span>Pleno</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Sobre a Dra.</a></li>
+    <li><a href="#">Depoimentos</a></li>
+    <li><a href="#">Contato</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Agendar consulta</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-tag">Clínica Odontológica em Campinas</div>
+    <h1>Cuide do seu<br>sorriso com quem<br>entende de você</h1>
+    <p>Atendimento humanizado com tecnologia de ponta. Da primeira consulta ao resultado final, você está em boas mãos.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Agendar consulta online</a>
+      <a href="#" class="btn-outline">Conheça nossos serviços</a>
+    </div>
+  </div>
+  <div class="hero-visual">🦷</div>
+</section>
+
+<div style="padding:4rem 5%;background:#fff;text-align:center;border-bottom:1px solid var(--border)">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2rem">
+    <div><div style="font-size:2rem;font-weight:700;color:var(--primary)">+12</div><div style="font-size:.875rem;color:var(--text2)">Anos de experiência</div></div>
+    <div><div style="font-size:2rem;font-weight:700;color:var(--primary)">+3.500</div><div style="font-size:.875rem;color:var(--text2)">Pacientes atendidos</div></div>
+    <div><div style="font-size:2rem;font-weight:700;color:var(--primary)">4.9★</div><div style="font-size:.875rem;color:var(--text2)">Avaliação no Google</div></div>
+    <div><div style="font-size:2rem;font-weight:700;color:var(--primary)">100%</div><div style="font-size:.875rem;color:var(--text2)">Satisfação garantida</div></div>
+  </div>
+</div>
+
+<section class="section" style="padding:5rem 5%">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-title">Nossos serviços</div>
+    <div class="section-sub">Tratamentos completos para toda a família, com equipamentos modernos e equipe especializada.</div>
+    <div class="servicos-grid">
+      <div class="servico-card"><div class="servico-icon">😁</div><div class="servico-name">Ortodontia</div><div class="servico-desc">Aparelhos fixos, móveis e alinhadores invisíveis para o sorriso que você sempre quis.</div></div>
+      <div class="servico-card"><div class="servico-icon">🦷</div><div class="servico-name">Implantes</div><div class="servico-desc">Substituição permanente de dentes perdidos com resultado natural e funcional.</div></div>
+      <div class="servico-card"><div class="servico-icon">✨</div><div class="servico-name">Clareamento</div><div class="servico-desc">Clareamento dental profissional em consultório com resultado visível em uma sessão.</div></div>
+      <div class="servico-card"><div class="servico-icon">🔬</div><div class="servico-name">Limpeza & Manutenção</div><div class="servico-desc">Profilaxia completa e orientação de higiene para manter a saúde bucal em dia.</div></div>
+      <div class="servico-card"><div class="servico-icon">💎</div><div class="servico-name">Facetas</div><div class="servico-desc">Facetas de porcelana para transformar o formato, cor e harmonia do seu sorriso.</div></div>
+      <div class="servico-card"><div class="servico-icon">👶</div><div class="servico-name">Odontopediatria</div><div class="servico-desc">Atendimento especializado para crianças em ambiente acolhedor e sem traumas.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="dra-section">
+  <div class="dra-inner">
+    <div class="dra-photo">👩‍⚕️</div>
+    <div>
+      <div style="font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem">Conheça a profissional</div>
+      <h2 style="font-size:2.2rem;font-weight:700;color:var(--primary);margin-bottom:.75rem">Dra. Amanda Fonseca</h2>
+      <p style="color:var(--text2);line-height:1.7;margin-bottom:1.5rem">Especialista em Ortodontia e Estética Dental, com mais de 12 anos dedicados a transformar sorrisos e melhorar a autoestima de pacientes de todas as idades.</p>
+      <ul class="cred-list">
+        <li>CRO-SP 98.754 — Conselho Regional de Odontologia</li>
+        <li>Especialização em Ortodontia — USP Bauru</li>
+        <li>Certificação internacional em Alinhadores Invisíveis</li>
+        <li>Membro da Associação Brasileira de Ortodontia</li>
+        <li>+12 anos de atuação clínica em Campinas e região</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section class="section" style="padding:5rem 5%">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-title">O que nossos pacientes dizem</div>
+    <div class="test-grid">
+      <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"Fiz meu tratamento ortodôntico aqui e o resultado superou as minhas expectativas. Atendimento impecável, equipe atenciosa e resultado incrível."</div><div class="test-author">Mariana Costa, 32 anos</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"Trouxe meu filho de 8 anos com muito medo de dentista. A Dra. Amanda tem uma habilidade incrível de deixar as crianças à vontade. Hoje ele adora vir!"</div><div class="test-author">Roberto Lima, pai de paciente</div></div>
+      <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"Fiz o clareamento e as facetas. Meu sorriso mudou completamente. Nunca me senti tão confiante. Recomendo de olhos fechados."</div><div class="test-author">Juliana Mendes, 28 anos</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2>Pronto para transformar seu sorriso?</h2>
+  <p>Agende uma consulta de avaliação gratuita e descubra o tratamento ideal para você.</p>
+  <a href="#" class="btn-cta">Agendar consulta gratuita →</a>
+</div>
+
+<footer style="background:var(--primary);padding:2rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:rgba(255,255,255,.7)">
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:#fff">Sorriso<span style="color:var(--accent)">Pleno</span></div>
+  <p style="font-size:.8rem">Rua das Flores, 245 — Centro, Campinas-SP</p>
+  <p style="font-size:.8rem">© 2025 Clínica Sorriso Pleno</p>
+</footer>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  DEMO: ADVOCACIA
+// ═══════════════════════════════════════════
+function getDemoAdvocacia() {
+  return `<div class="d-adv">
+<button class="demo-back" onclick="navigate('main')">← Voltar ao site principal</button>
+<nav>
+  <a href="#" class="nav-logo">Ferreira <span>&</span> Santos</a>
+  <ul class="nav-links">
+    <li><a href="#">Áreas de Atuação</a></li>
+    <li><a href="#">O Escritório</a></li>
+    <li><a href="#">Publicações</a></li>
+    <li><a href="#">Contato</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Consulta inicial</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Escritório de Advocacia — Campinas, SP</div>
+    <h1>Seus direitos,<br>nossa responsabilidade.</h1>
+    <p>Há mais de 18 anos defendendo pessoas e empresas com competência técnica, ética e comprometimento com o resultado. Cada caso é tratado com a atenção que merece.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-gold">Agendar consulta inicial</a>
+      <a href="#" class="btn-ghost">Conheça as áreas de atuação</a>
+    </div>
+  </div>
+</section>
+
+<section class="areas-section">
+  <div class="areas-inner">
+    <div class="section-label">Especialidades</div>
+    <h2 class="section-title">Áreas de Atuação</h2>
+    <p class="section-sub">Atendimento especializado nas principais áreas do direito, com profissionais dedicados a cada segmento.</p>
+    <div class="areas-grid">
+      <div class="area-card"><div class="area-num">01</div><div class="area-name">Direito Trabalhista</div><div class="area-desc">Defesa de direitos trabalhistas, rescisões, horas extras, assédio, FGTS e processos trabalhistas em geral para empregados e empregadores.</div></div>
+      <div class="area-card"><div class="area-num">02</div><div class="area-name">Direito de Família</div><div class="area-desc">Divórcio, guarda compartilhada, pensão alimentícia, inventário e herança com abordagem humanizada e foco no melhor acordo possível.</div></div>
+      <div class="area-card"><div class="area-num">03</div><div class="area-name">Direito Empresarial</div><div class="area-desc">Assessoria para abertura, contratos, fusões, proteção de marcas e resolução de conflitos societários e contratuais para empresas de todos os portes.</div></div>
+      <div class="area-card"><div class="area-num">04</div><div class="area-name">Direito Civil</div><div class="area-desc">Contratos, responsabilidade civil, indenizações, direito do consumidor e ações possessórias com defesa eficaz dos seus interesses.</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding:5rem 5%;max-width:1100px;margin:0 auto">
+  <div class="sobre">
+    <div class="sobre-visual">
+      <div class="sobre-img">⚖️</div>
+      <div class="sobre-badge">
+        <strong>18+</strong>
+        <span>anos de atuação</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label">O Escritório</div>
+      <h2 class="section-title">Ferreira & Santos Advogados</h2>
+      <p style="color:var(--text2);line-height:1.75;margin-bottom:1.25rem">Fundado em 2006, o escritório Ferreira & Santos construiu uma trajetória sólida baseada em resultados reais, relacionamentos de confiança e defesa incansável dos direitos de cada cliente.</p>
+      <p style="color:var(--text2);line-height:1.75;margin-bottom:2rem">Nossa equipe multidisciplinar atua em todo o estado de São Paulo, com escritório principal em Campinas e atendimento remoto para clientes em todo o Brasil.</p>
+      <div class="sobre-stats">
+        <div class="sobre-stat"><strong>+2.800</strong><span>Casos concluídos</span></div>
+        <div class="sobre-stat"><strong>94%</strong><span>Taxa de êxito</span></div>
+        <div class="sobre-stat"><strong>12</strong><span>Advogados especializados</span></div>
+        <div class="sobre-stat"><strong>4.8★</strong><span>Avaliação no Google</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <h2>Tem uma questão jurídica?</h2>
+  <p>A primeira consulta é o primeiro passo. Nossa equipe analisa seu caso com atenção e clareza sobre as melhores opções.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="#" class="btn-gold" style="display:inline-flex;padding:.9rem 2rem;border-radius:4px;font-weight:700;background:var(--primary);color:var(--text);border:1px solid rgba(201,168,76,.3)">Agendar consulta inicial</a>
+    <a href="tel:+551933334444" class="btn-ghost" style="display:inline-flex;padding:.9rem 2rem;border-radius:4px;font-weight:600;border:1px solid var(--border);color:var(--text2)">(19) 3333-4444</a>
+  </div>
+</section>
+
+<footer>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--text)">Ferreira <span style="color:var(--primary)">&</span> Santos</div>
+  <p>Rua Barão de Jaguara, 901 — Sala 1204 — Centro, Campinas-SP</p>
+  <p>OAB/SP inscrito — CNA regulamentado</p>
+</footer>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  DEMO: HAMBURGUERIA
+// ═══════════════════════════════════════════
+function getDemoBurger() {
+  return `<div class="d-burger">
+<button class="demo-back" onclick="navigate('main')">← Voltar ao site principal</button>
+<nav>
+  <div class="nav-logo">BRASS BURGER</div>
+  <ul class="nav-links">
+    <li><a href="#">Cardápio</a></li>
+    <li><a href="#">Ambiente</a></li>
+    <li><a href="#">Localização</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Pedir agora</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">Artesanal · Autêntico · Campinas</div>
+  <h1>Onde cada burger<br>é uma <span>experiência.</span></h1>
+  <p>Blend exclusivo, pão brioche artesanal, ingredientes frescos selecionados. Feito com obsessão. Comido com prazer.</p>
+  <div class="hero-btns">
+    <a href="#" class="btn-fire">🔥 Ver o cardápio completo</a>
+    <a href="#" class="btn-ghost">Reservar mesa</a>
+  </div>
+</section>
+
+<div style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1.5rem 5%">
+  <div style="max-width:1100px;margin:0 auto;display:flex;gap:3rem;flex-wrap:wrap;align-items:center">
+    <div style="display:flex;align-items:center;gap:.75rem;color:var(--text2);font-size:.9rem"><span style="font-size:1.5rem">⏰</span> Seg–Sex: 11h–23h · Sab–Dom: 11h–00h</div>
+    <div style="display:flex;align-items:center;gap:.75rem;color:var(--text2);font-size:.9rem"><span style="font-size:1.5rem">📍</span> Rua Augusta, 742 — Campinas</div>
+    <div style="display:flex;align-items:center;gap:.75rem;color:var(--text2);font-size:.9rem"><span style="font-size:1.5rem">🛵</span> Delivery disponível — iFood e direto</div>
+    <div style="display:flex;align-items:center;gap:.75rem;color:var(--accent);font-size:.9rem;font-weight:600"><span style="font-size:1.5rem">⭐</span> 4.9 — 847 avaliações</div>
+  </div>
+</div>
+
+<section class="menu-section">
+  <h2>Os <span>clássicos</span> da casa</h2>
+  <div class="menu-sub">Cada receita desenvolvida e testada pra você não conseguir comer só um.</div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-img">🍔</div>
+      <div class="menu-body">
+        <div class="menu-name">Brass Classic</div>
+        <div class="menu-desc">Blend 200g, queijo cheddar artesanal, alface, tomate, cebola caramelizada e molho da casa.</div>
+        <div class="menu-price">R$ 38</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🔥</div>
+      <div class="menu-body">
+        <div class="menu-name">Inferno Verde</div>
+        <div class="menu-desc">Blend 200g, pimenta jalapeño, molho picante, queijo pepper jack, bacon artesanal.</div>
+        <div class="menu-price">R$ 44</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🧀</div>
+      <div class="menu-body">
+        <div class="menu-name">Cheese Manifesto</div>
+        <div class="menu-desc">Blend 200g, três queijos, picles, mostarda dijon e cebola crispy. O melhor da simplicidade.</div>
+        <div class="menu-price">R$ 42</div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-img">🥑</div>
+      <div class="menu-body">
+        <div class="menu-name">Tropi-Cal</div>
+        <div class="menu-desc">Blend 200g, guacamole fresco, cream cheese, bacon, tomate e rúcula. Refrescante e intenso.</div>
+        <div class="menu-price">R$ 46</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2>Delivery em até 40 min ou coma aqui.</h2>
+  <p>Pedido direto ou pelo iFood. Nossos burgers chegam quentes e do jeito que saíram da grelha.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="#" class="btn-fire" style="display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;border-radius:5px;font-size:1rem;font-weight:700;background:var(--primary);color:#fff;transition:all .2s">🛵 Pedir pelo WhatsApp</a>
+    <a href="#" style="display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;border-radius:5px;font-size:1rem;font-weight:600;border:1px solid var(--text2);color:var(--text2)">Ver cardápio completo</a>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">BRASS BURGER</div>
+  <p>Rua Augusta, 742 — Campinas · (19) 9999-9999</p>
+  <p>© 2025 Brass Burger Co.</p>
+</footer>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  DEMO: ACADEMIA
+// ═══════════════════════════════════════════
+function getDemoAcademia() {
+  return `<div class="d-gym">
+<button class="demo-back" onclick="navigate('main')">← Voltar ao site principal</button>
+<nav>
+  <div class="nav-logo">FORCE<span>GYM</span></div>
+  <ul class="nav-links">
+    <li><a href="#">MODALIDADES</a></li>
+    <li><a href="#">PLANOS</a></li>
+    <li><a href="#">INSTRUTORES</a></li>
+    <li><a href="#">UNIDADES</a></li>
+  </ul>
+  <a href="#" class="nav-cta">MATRICULE-SE</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Academia — Campinas, SP</div>
+    <h1>Transforme<br><span>seu limite.</span></h1>
+    <p>Treinamento de alta performance, equipe especializada e ambiente projetado para quem leva resultado a sério. Sua evolução começa aqui.</p>
+    <a href="#" class="btn-neon">QUERO COMEÇAR AGORA →</a>
+  </div>
+</section>
+
+<div style="background:var(--bg3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2rem 5%">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:2rem;text-align:center">
+    <div><div style="font-size:2rem;font-weight:800;color:var(--primary)">+2.400</div><div style="font-size:.8rem;color:var(--text2);text-transform:uppercase;letter-spacing:.06em">Alunos ativos</div></div>
+    <div><div style="font-size:2rem;font-weight:800;color:var(--primary)">24/7</div><div style="font-size:.8rem;color:var(--text2);text-transform:uppercase;letter-spacing:.06em">Acesso às unidades</div></div>
+    <div><div style="font-size:2rem;font-weight:800;color:var(--primary)">3</div><div style="font-size:.8rem;color:var(--text2);text-transform:uppercase;letter-spacing:.06em">Unidades em Campinas</div></div>
+    <div><div style="font-size:2rem;font-weight:800;color:var(--primary)">18+</div><div style="font-size:.8rem;color:var(--text2);text-transform:uppercase;letter-spacing:.06em">Profissionais formados</div></div>
+  </div>
+</div>
+
+<section class="modalidades">
+  <div class="modalidades-inner">
+    <div class="mod-label">O que oferecemos</div>
+    <div class="mod-title">MODALIDADES</div>
+    <div class="mod-grid">
+      <div class="mod-card"><div class="mod-icon">🏋️</div><div class="mod-name">MUSCULAÇÃO</div><div class="mod-desc">Equipamentos modernos, treinos personalizados e acompanhamento de instrutores certificados.</div></div>
+      <div class="mod-card"><div class="mod-icon">🔥</div><div class="mod-name">FUNCIONAL</div><div class="mod-desc">Treinamento funcional em grupo com foco em condicionamento, força e agilidade.</div></div>
+      <div class="mod-card"><div class="mod-icon">💥</div><div class="mod-name">CROSSFIT</div><div class="mod-desc">Workouts de alta intensidade que combinam força, resistência e trabalho em equipe.</div></div>
+      <div class="mod-card"><div class="mod-icon">🧘</div><div class="mod-name">YOGA</div><div class="mod-desc">Equilíbrio, flexibilidade e bem-estar mental. Aulas para todos os níveis, manhã e noite.</div></div>
+      <div class="mod-card"><div class="mod-icon">🥊</div><div class="mod-name">MUAY THAI</div><div class="mod-desc">Arte marcial, defesa pessoal e condicionamento físico intenso. Professores campeões.</div></div>
+      <div class="mod-card"><div class="mod-icon">🚴</div><div class="mod-name">BIKE INDOOR</div><div class="mod-desc">Aulas de ciclismo indoor com música ao vivo e instrutores motivadores. Resultados reais.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="planos">
+  <div class="mod-label">Escolha seu plano</div>
+  <h2>PLANOS E PREÇOS</h2>
+  <div class="planos-grid">
+    <div class="plano-card">
+      <div class="plano-nome">Start</div>
+      <div class="plano-preco">R$ 89<span>/mês</span></div>
+      <div class="plano-periodo">Acesso a 1 unidade</div>
+      <ul class="plano-itens">
+        <li>Musculação completa</li>
+        <li>1 aula coletiva/semana</li>
+        <li>App de treinos</li>
+        <li>Avaliação física</li>
+      </ul>
+      <a href="#" class="plano-btn">Matricular agora</a>
+    </div>
+    <div class="plano-card destaque">
+      <div class="plano-nome">Pro</div>
+      <div class="plano-preco">R$ 149<span>/mês</span></div>
+      <div class="plano-periodo">Acesso a todas as unidades</div>
+      <ul class="plano-itens">
+        <li>Musculação completa</li>
+        <li>Aulas coletivas ilimitadas</li>
+        <li>App com treinos personalizados</li>
+        <li>Avaliação física mensal</li>
+        <li>Acesso 24/7 às 3 unidades</li>
+      </ul>
+      <a href="#" class="plano-btn">Matricular agora</a>
+    </div>
+    <div class="plano-card">
+      <div class="plano-nome">Elite</div>
+      <div class="plano-preco">R$ 289<span>/mês</span></div>
+      <div class="plano-periodo">Personal + acesso total</div>
+      <ul class="plano-itens">
+        <li>Tudo do plano Pro</li>
+        <li>8 sessões de personal/mês</li>
+        <li>Acompanhamento nutricional</li>
+        <li>Suporte via app prioritário</li>
+        <li>Acesso a eventos exclusivos</li>
+      </ul>
+      <a href="#" class="plano-btn">Matricular agora</a>
+    </div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2>PRIMEIRA SEMANA GRÁTIS.</h2>
+  <p>Venha treinar sem compromisso. Conheça as unidades, os instrutores e sinta a diferença antes de decidir.</p>
+  <a href="#" class="btn-neon" style="display:inline-flex;padding:.9rem 2rem;border-radius:4px;font-size:1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--primary);color:#080808">AGENDAR VISITA GRATUITA →</a>
+</div>
+
+<footer>
+  <div style="color:#fff;font-weight:800;font-size:1.1rem;text-transform:uppercase;letter-spacing:.08em">FORCE<span style="color:var(--primary)">GYM</span></div>
+  <p>3 unidades em Campinas · (19) 9999-0000</p>
+  <p>© 2025 Force Gym. Todos os direitos reservados.</p>
+</footer>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  DEMO: IMOBILIÁRIA
+// ═══════════════════════════════════════════
+function getDemoImob() {
+  return `<div class="d-imob">
+<button class="demo-back" onclick="navigate('main')">← Voltar ao site principal</button>
+<nav>
+  <div class="nav-logo">Vera Cruz <span>Imóveis</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Imóveis</a></li>
+    <li><a href="#">Sobre nós</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Contato</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Falar com corretor</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">Imobiliária em Campinas desde 1998</div>
+    <h1>Encontre o imóvel<br>certo para o seu<br>momento de vida.</h1>
+    <p>Mais de 25 anos conectando famílias e empresas ao imóvel que faz sentido para cada etapa. Compra, venda, locação e administração.</p>
+    <div class="hero-search">
+      <select><option>Tipo de imóvel</option><option>Casa</option><option>Apartamento</option><option>Comercial</option><option>Terreno</option></select>
+      <select><option>Bairro / Cidade</option><option>Centro</option><option>Cambuí</option><option>Taquaral</option><option>Barão Geraldo</option></select>
+      <select><option>Finalidade</option><option>Comprar</option><option>Alugar</option></select>
+      <button>Buscar imóveis</button>
+    </div>
+  </div>
+</section>
+
+<section class="imoveis-section">
+  <div class="section-label">Destaques da semana</div>
+  <h2 class="section-title">Imóveis em evidência</h2>
+  <p class="section-sub">Selecionados pela nossa equipe com o melhor custo-benefício do momento.</p>
+  <div class="imoveis-grid">
+    <div class="imovel-card">
+      <div class="imovel-img"><div class="imovel-tag">Venda</div>🏠</div>
+      <div class="imovel-body">
+        <div class="imovel-price">R$ 485.000</div>
+        <div class="imovel-title">Casa com jardim — Cambuí</div>
+        <div class="imovel-local">📍 Rua Coronel Quirino, Cambuí</div>
+        <div class="imovel-details"><span>🛏 3 quartos</span><span>🚿 2 banheiros</span><span>🚗 2 vagas</span><span>📐 140m²</span></div>
+      </div>
+    </div>
+    <div class="imovel-card">
+      <div class="imovel-img"><div class="imovel-tag">Locação</div>🏢</div>
+      <div class="imovel-body">
+        <div class="imovel-price">R$ 2.800/mês</div>
+        <div class="imovel-title">Apartamento — Taquaral</div>
+        <div class="imovel-local">📍 Av. José de Souza Campos, Taquaral</div>
+        <div class="imovel-details"><span>🛏 2 quartos</span><span>🚿 1 banheiro</span><span>🚗 1 vaga</span><span>📐 75m²</span></div>
+      </div>
+    </div>
+    <div class="imovel-card">
+      <div class="imovel-img"><div class="imovel-tag">Venda</div>🏗</div>
+      <div class="imovel-body">
+        <div class="imovel-price">R$ 1.250.000</div>
+        <div class="imovel-title">Sobrado com piscina — Barão Geraldo</div>
+        <div class="imovel-local">📍 Rua das Paineiras, Barão Geraldo</div>
+        <div class="imovel-details"><span>🛏 4 quartos</span><span>🚿 3 banheiros</span><span>🚗 4 vagas</span><span>📐 280m²</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2.5rem">
+    <a href="#" style="display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:600;color:var(--primary);border-bottom:2px solid var(--primary);padding-bottom:.25rem">Ver todos os imóveis disponíveis →</a>
+  </div>
+</section>
+
+<section class="diferenciais">
+  <div class="diferenciais-inner">
+    <div class="section-label">Por que escolher a Vera Cruz</div>
+    <h2 class="section-title">Mais de 25 anos de confiança<br>no mercado imobiliário</h2>
+    <div class="dif-grid">
+      <div class="dif-card"><div class="dif-icon">🤝</div><div class="dif-title">Atendimento personalizado</div><div class="dif-text">Cada cliente tem um corretor dedicado que entende suas necessidades e acompanha todo o processo.</div></div>
+      <div class="dif-card"><div class="dif-icon">📋</div><div class="dif-title">Processo 100% transparente</div><div class="dif-text">Sem taxas ocultas, sem surpresas. Toda a documentação explicada de forma clara em cada etapa.</div></div>
+      <div class="dif-card"><div class="dif-icon">🔐</div><div class="dif-title">Segurança jurídica</div><div class="dif-text">Equipe jurídica própria para análise de contratos e regularização de imóveis. Sua compra protegida.</div></div>
+      <div class="dif-card"><div class="dif-icon">📊</div><div class="dif-title">Avaliação de mercado gratuita</div><div class="dif-text">Quer saber quanto vale seu imóvel? Fazemos a avaliação sem custo e com precisão de mercado.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-bar">
+  <h2>Encontre o imóvel certo com quem conhece Campinas.</h2>
+  <p>Nossa equipe está pronta para te ajudar a encontrar, comprar, alugar ou vender com segurança e agilidade.</p>
+  <a href="#" class="btn">Falar com um corretor →</a>
+</section>
+
+<footer>
+  <div class="f-logo">Vera Cruz Imóveis</div>
+  <p>Av. Francisco Glicério, 444 — Centro, Campinas · CRECI: 12345-J</p>
+  <p>© 2025 Vera Cruz Imóveis. Todos os direitos reservados.</p>
+</footer>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  DEMO: SALÃO
+// ═══════════════════════════════════════════
+function getDemoSalao() {
+  return `<div class="d-salao">
+<button class="demo-back" onclick="navigate('main')">← Voltar ao site principal</button>
+<nav>
+  <div class="nav-logo">Studio <span>Belle</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Profissionais</a></li>
+    <li><a href="#">Galeria</a></li>
+    <li><a href="#">Agendamento</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Agendar horário</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Studio de Beleza</div>
+    <h1>Beleza que<br>transforma.</h1>
+    <p>Cada visita ao Studio Belle é uma experiência completa de cuidado e renovação. Equipe especializada, produtos premium e um ambiente pensado para você se sentir em casa.</p>
+    <a href="#" class="btn-book">Agendar meu horário →</a>
+  </div>
+  <div class="hero-right">💆‍♀️</div>
+</section>
+
+<div style="background:var(--bg2);padding:1.75rem 5%;border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div style="max-width:1100px;margin:0 auto;display:flex;gap:3rem;flex-wrap:wrap;align-items:center">
+    <div style="display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--text2)">⏰ Ter–Sab: 9h–20h · Dom: 9h–15h</div>
+    <div style="display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--text2)">📍 Rua das Palmeiras, 360 — Cambuí</div>
+    <div style="display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--accent);font-weight:600">⭐ 4.9 — 412 avaliações no Google</div>
+    <div style="display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--text2)">📱 Agendamento online disponível</div>
+  </div>
+</div>
+
+<section class="servicos">
+  <h2>Nossos serviços</h2>
+  <div class="sub">Tudo que você precisa para se cuidar em um só lugar, com profissionais especializados em cada área.</div>
+  <div class="serv-grid">
+    <div class="serv-card"><div class="serv-icon">✂️</div><div class="serv-name">Corte Feminino</div><div class="serv-price">A partir de R$ 70</div><div class="serv-desc">Corte personalizado com análise de formato de rosto e estilo de vida.</div></div>
+    <div class="serv-card"><div class="serv-icon">🎨</div><div class="serv-name">Coloração</div><div class="serv-price">A partir de R$ 150</div><div class="serv-desc">Coloração completa, mechas, balayage e técnicas especiais com produtos premium.</div></div>
+    <div class="serv-card"><div class="serv-icon">💅</div><div class="serv-name">Manicure & Pedicure</div><div class="serv-price">A partir de R$ 45</div><div class="serv-desc">Unhas impecáveis com esmaltação comum, em gel ou de fibra. Esmaltes das melhores marcas.</div></div>
+    <div class="serv-card"><div class="serv-icon">💇</div><div class="serv-name">Tratamentos Capilares</div><div class="serv-price">A partir de R$ 120</div><div class="serv-desc">Hidratação, botox capilar, cronograma e tratamentos para fios danificados e ressecados.</div></div>
+    <div class="serv-card"><div class="serv-icon">🌿</div><div class="serv-name">Sobrancelhas</div><div class="serv-price">A partir de R$ 35</div><div class="serv-desc">Design de sobrancelhas com henna ou laminação. Resultado natural e duradouro.</div></div>
+    <div class="serv-card"><div class="serv-icon">✨</div><div class="serv-name">Maquiagem</div><div class="serv-price">A partir de R$ 80</div><div class="serv-desc">Para eventos, festas ou ensaios. Make social, artística e airbrush disponíveis.</div></div>
+  </div>
+</section>
+
+<section class="equipe">
+  <div class="equipe-inner">
+    <h2>Nossa equipe</h2>
+    <div class="sub">Profissionais apaixonados pelo que fazem, com especialização contínua para trazer as melhores técnicas até você.</div>
+    <div class="equipe-grid">
+      <div class="prof-card"><div class="prof-photo">👱‍♀️</div><div class="prof-body"><div class="prof-name">Isabela Fonseca</div><div class="prof-role">Especialista em Coloração</div></div></div>
+      <div class="prof-card"><div class="prof-photo">👩</div><div class="prof-body"><div class="prof-name">Camila Nunes</div><div class="prof-role">Hair Designer & Tratamentos</div></div></div>
+      <div class="prof-card"><div class="prof-photo">👩‍🦱</div><div class="prof-body"><div class="prof-name">Patricia Lima</div><div class="prof-role">Manicure & Nail Designer</div></div></div>
+      <div class="prof-card"><div class="prof-photo">👩‍🦰</div><div class="prof-body"><div class="prof-name">Fernanda Rocha</div><div class="prof-role">Design de Sobrancelhas & Skincare</div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2>Agende seu horário com facilidade.</h2>
+  <p>Escolha o serviço, a profissional e o horário que funciona para você. Confirmação imediata.</p>
+  <a href="#" class="btn">Agendar agora →</a>
+</div>
+
+<footer>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--primary)">Studio <span style="color:var(--accent)">Belle</span></div>
+  <p>Rua das Palmeiras, 360 — Cambuí, Campinas · (19) 9999-1111</p>
+  <p>© 2025 Studio Belle. Todos os direitos reservados.</p>
+</footer>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  DEMO: MODA
+// ═══════════════════════════════════════════
+function getDemoModa() {
+  return `<div class="d-moda">
+<button class="demo-back" onclick="navigate('main')">← Voltar ao site principal</button>
+<nav>
+  <div class="nav-logo">ATELIER NARA</div>
+  <ul class="nav-links">
+    <li><a href="#">COLEÇÃO</a></li>
+    <li><a href="#">SOBRE</a></li>
+    <li><a href="#">LOOKBOOK</a></li>
+    <li><a href="#">CONTATO</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Comprar agora</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">🪡</div>
+  <div class="hero-right">
+    <div class="hero-tag">Coleção Outono 2025</div>
+    <h1>Moda que<br>conta a sua<br>história.</h1>
+    <p>Peças autorais com tecidos selecionados, modelagens únicas e produção ética. Para mulheres que sabem o que querem.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-main">Ver a coleção</a>
+      <a href="#" class="btn-outline">Sobre o atelier</a>
+    </div>
+  </div>
+</section>
+
+<section class="colecao">
+  <div class="col-header">
+    <h2>Coleção Outono 2025</h2>
+    <a href="#">Ver peças completas →</a>
+  </div>
+  <div class="colecao-grid">
+    <div class="peca-card">
+      <div class="peca-img-wrap"><div class="peca-img">👗</div></div>
+      <div class="peca-name">Vestido Terracota Florence</div>
+      <div class="peca-price">R$ 380</div>
+    </div>
+    <div class="peca-card">
+      <div class="peca-img-wrap"><div class="peca-img">🧥</div></div>
+      <div class="peca-name">Blazer Caramelo Estruturado</div>
+      <div class="peca-price">R$ 520</div>
+    </div>
+    <div class="peca-card">
+      <div class="peca-img-wrap"><div class="peca-img">👘</div></div>
+      <div class="peca-name">Kimono Linho Branco Off</div>
+      <div class="peca-price">R$ 290</div>
+    </div>
+    <div class="peca-card">
+      <div class="peca-img-wrap"><div class="peca-img">🩱</div></div>
+      <div class="peca-name">Conjunto Midi Amarrado</div>
+      <div class="peca-price">R$ 345</div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-img">🪡</div>
+    <div>
+      <div class="sobre-tag">A história do atelier</div>
+      <h2>Criado com intenção.<br>Usado com confiança.</h2>
+      <p>O Atelier Nara nasceu de uma crença simples: roupa boa é aquela que faz você se sentir em casa dentro dela. Nara Oliveira criou a marca em 2017 com foco em modelagem exclusiva, tecidos naturais e produção limitada.</p>
+      <p>Cada peça passa por um processo artesanal de desenvolvimento, com no máximo 30 unidades por modelo. Não seguimos tendências — criamos identidades.</p>
+      <a href="#" style="display:inline-flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:600;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:.25rem;margin-top:.5rem">Conheça a designer →</a>
+    </div>
+  </div>
+</section>
+
+<div style="background:var(--bg2);padding:3rem 5%;border-top:1px solid var(--border)">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2rem;text-align:center">
+    <div><div style="font-size:1.75rem;font-weight:700;color:var(--accent)">+800</div><div style="font-size:.875rem;color:var(--text2);margin-top:.35rem">Clientes satisfeitas</div></div>
+    <div><div style="font-size:1.75rem;font-weight:700;color:var(--accent)">100%</div><div style="font-size:.875rem;color:var(--text2);margin-top:.35rem">Produção nacional</div></div>
+    <div><div style="font-size:1.75rem;font-weight:700;color:var(--accent)">Lim.</div><div style="font-size:.875rem;color:var(--text2);margin-top:.35rem">Edições limitadas</div></div>
+    <div><div style="font-size:1.75rem;font-weight:700;color:var(--accent)">🌿</div><div style="font-size:.875rem;color:var(--text2);margin-top:.35rem">Moda consciente</div></div>
+  </div>
+</div>
+
+<div class="cta-bar">
+  <h2>Sua próxima peça favorita está aqui.</h2>
+  <p>Edições limitadas. Quando esgota, não repõe. Receba novidades antes de todo mundo.</p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+    <a href="#" class="btn">Ver toda a coleção →</a>
+    <a href="#" style="display:inline-block;padding:.85rem 2rem;border-radius:3px;font-size:.95rem;font-weight:600;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.75)">Receber novidades</a>
+  </div>
+</div>
+
+<footer>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600">ATELIER NARA</p>
+  <p>Campinas, SP · @ateliernara · ateliernara.com.br</p>
+  <p>© 2025 Atelier Nara. Moda autoral e consciente.</p>
+</footer>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  DEMO: REFORMAS
+// ═══════════════════════════════════════════
+function getDemoReformas() {
+  return `<div class="d-reform">
+<button class="demo-back" onclick="navigate('main')">← Voltar ao site principal</button>
+<nav>
+  <div class="nav-logo">CONSTRO<span>PRO</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Serviços</a></li>
+    <li><a href="#">Portfólio</a></li>
+    <li><a href="#">Depoimentos</a></li>
+    <li><a href="#">Orçamento</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Orçamento grátis</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🏗 Reformas & Serviços Residenciais em Campinas</div>
+    <h1>Qualidade que<br>transforma <span>espaços.</span></h1>
+    <p>Pintura, elétrica, hidráulica, gesso, revestimentos e reformas completas. Equipe certificada, prazos cumpridos e materiais de primeira linha. Seu lar nas mãos certas.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-cta">📱 Solicitar orçamento gratuito</a>
+      <a href="#" class="btn-outline">Ver portfólio de obras</a>
+    </div>
+  </div>
+</section>
+
+<div style="background:#fff;border-bottom:1px solid var(--border);padding:1.75rem 5%">
+  <div style="max-width:1100px;margin:0 auto;display:flex;gap:3rem;flex-wrap:wrap;align-items:center">
+    <div style="font-size:.875rem;color:var(--text2);display:flex;align-items:center;gap:.5rem">✅ CREA registrado</div>
+    <div style="font-size:.875rem;color:var(--text2);display:flex;align-items:center;gap:.5rem">⭐ 4.8 — 186 avaliações</div>
+    <div style="font-size:.875rem;color:var(--text2);display:flex;align-items:center;gap:.5rem">📅 Prazos garantidos em contrato</div>
+    <div style="font-size:.875rem;color:var(--text2);display:flex;align-items:center;gap:.5rem">🔒 Garantia de 1 ano nos serviços</div>
+    <div style="font-size:.875rem;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:.5rem">📋 Orçamento em 24h</div>
+  </div>
+</div>
+
+<section class="servicos">
+  <div class="section-label">O que fazemos</div>
+  <h2 class="section-title">Nossos serviços</h2>
+  <p class="section-sub">Especialistas em reformas residenciais completas. Do pequeno reparo à reforma total, com o mesmo cuidado e profissionalismo.</p>
+  <div class="serv-grid">
+    <div class="serv-card"><div class="serv-icon">🎨</div><div class="serv-name">Pintura</div><div class="serv-desc">Pintura interna e externa, texturas, grafiato, verniz e tratamento de umidade. Preparação completa da superfície inclusa.</div></div>
+    <div class="serv-card"><div class="serv-icon">⚡</div><div class="serv-name">Instalações Elétricas</div><div class="serv-desc">Instalação, manutenção e adequação elétrica. SPDA, quadros de distribuição, tomadas e iluminação com laudo ART.</div></div>
+    <div class="serv-card"><div class="serv-icon">🚰</div><div class="serv-name">Hidráulica</div><div class="serv-desc">Encanamento, desentupimento, troca de registros, box, banheiro e cozinha. Diagnóstico preciso sem quebra desnecessária.</div></div>
+    <div class="serv-card"><div class="serv-icon">🧱</div><div class="serv-name">Gesso e Drywall</div><div class="serv-desc">Forros de gesso, paredes em drywall, molduras e divisórias. Acabamento impecável e entrega no prazo combinado.</div></div>
+    <div class="serv-card"><div class="serv-icon">🏠</div><div class="serv-name">Revestimentos</div><div class="serv-desc">Pisos, azulejos, pastilhas e pedras naturais. Assentamento, rejuntamento e impermeabilização com garantia de 2 anos.</div></div>
+    <div class="serv-card"><div class="serv-icon">🔨</div><div class="serv-name">Reforma Completa</div><div class="serv-desc">Gerenciamos toda a reforma de sua casa: projeto, execução, materiais e acompanhamento semanal com fotos do progresso.</div></div>
+  </div>
+</section>
+
+<section class="portfolio">
+  <div class="portfolio-inner">
+    <div class="section-label">Transformações reais</div>
+    <h2>Antes e depois das nossas obras</h2>
+    <p class="sub">Resultados concretos de projetos entregues nos últimos 12 meses.</p>
+    <div class="ba-grid">
+      <div class="ba-card">
+        <div class="ba-imgs"><div class="ba-img before">🏚</div><div class="ba-img after">🏠</div></div>
+        <div class="ba-body"><div class="ba-title">Reforma completa — sala e cozinha</div><div class="ba-desc">Pintura, novo piso, revestimento e instalações elétricas. Cambuí, Campinas.</div><div class="ba-badge">✓ Entregue em 18 dias</div></div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-imgs"><div class="ba-img before">🚿</div><div class="ba-img after">✨</div></div>
+        <div class="ba-body"><div class="ba-title">Reforma de banheiro completo</div><div class="ba-desc">Revestimento, box, hidráulica, elétrica e gesso. Barão Geraldo, Campinas.</div><div class="ba-badge">✓ Entregue em 9 dias</div></div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-imgs"><div class="ba-img before">🏗</div><div class="ba-img after">🏡</div></div>
+        <div class="ba-body"><div class="ba-title">Pintura interna e gesso</div><div class="ba-desc">Casa completa, 4 ambientes, tratamento de umidade e novo forro de gesso. Centro, Campinas.</div><div class="ba-badge">✓ Entregue em 7 dias</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="test-section">
+  <h2>O que nossos clientes dizem</h2>
+  <div class="test-grid">
+    <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"Reforma completa do meu apartamento em menos de 3 semanas, com resultado impecável. Pontualidade e organização que raramente se vê em obra."</div><div class="test-author">Fernanda Machado — Cambuí</div></div>
+    <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"Desde o orçamento até a entrega, zero surpresa. Cumpriram prazo, deixaram tudo limpo e o acabamento ficou melhor do que o combinado."</div><div class="test-author">Marcelo Andrade — Centro</div></div>
+    <div class="test-card"><div class="test-stars">★★★★★</div><div class="test-text">"Finalmente uma empresa séria. Equipe educada, material de qualidade e sem enrolação. Já indiquei para 4 pessoas e todos aprovaram."</div><div class="test-author">Claudia Torres — Barão Geraldo</div></div>
+  </div>
+</section>
+
+<div class="cta-bar">
+  <h2>Solicite seu orçamento sem compromisso.</h2>
+  <p>Nosso consultor visita sua obra, avalia o serviço e envia orçamento detalhado em até 24 horas. Sem taxa de visita.</p>
+  <a href="https://wa.me/5519999999999?text=Ol%C3%A1%2C+gostaria+de+solicitar+um+or%C3%A7amento+de+reforma" target="_blank" class="btn">📱 Falar no WhatsApp agora →</a>
+</div>
+
+<footer>
+  <div class="f-logo">CONSTRO<span style="color:var(--accent)">PRO</span></div>
+  <p>Campinas, SP · (19) 9999-2222 · CREA 987654</p>
+  <p>© 2025 ConstroPro. Qualidade que transforma.</p>
+</footer>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════
+const initialPage = location.hash.slice(1) || 'main';
+const app = document.getElementById('app');
+const fn = pages[initialPage] || getMain;
+app.innerHTML = fn();
+setTimeout(initReveal, 100);
+initFAQ();
+</script>
+</body>
+</html>
